@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Script — VoidWare</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.hero-s{padding:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px}
+.hero-s h1{margin:8px 0;font-size:clamp(28px,4vw,42px);letter-spacing:-.03em}.hero-s p{margin:0;max-width:65ch;color:var(--muted);line-height:1.65}
+.back{color:var(--muted);font-weight:600}
+.docs{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;align-items:start}
+.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:14px}
+.toc input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.toc h3{font-size:12px;color:var(--muted);margin:18px 10px 6px}
+.toc a{display:block;padding:7px 10px;border-radius:8px;line-height:1.35}.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);font-weight:700}
+.subs{display:none;margin-left:10px;border-left:1px solid var(--line);padding-left:6px;font-size:13px}.grp.open .subs{display:block}
+.tocbtn{display:none}
+article{padding:8px 36px 36px;min-width:0;line-height:1.7;font-size:15px}
+article h1{font-size:29px;letter-spacing:-.02em;margin:52px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+article h1:first-child{border:0;margin-top:0}article h2{font-size:21px;margin:34px 0 10px}article h3{font-size:16px;margin:24px 0 8px}
+article h1,article h2{scroll-margin-top:16px}
+article :not(pre)>code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.88em;overflow-wrap:anywhere}
+.code{position:relative;margin:14px 0}
+pre{margin:0;background:#1b1b23;color:#e4e4ee;padding:18px;border-radius:12px;overflow-x:auto;font:13px/1.65 Consolas,Menlo,monospace}
+.copy{position:absolute;top:8px;right:8px;border:1px solid #45455a;background:#282834;color:#cfcfe0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+.k{color:#b8b4ff}.s{color:#a9d8a0}.c{color:#858598}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}
+blockquote{margin:16px 0;padding:4px 18px;background:var(--soft);border-radius:12px}
+@media(max-width:860px){.docs{grid-template-columns:1fr}.toc{position:static;max-height:none}.tocbtn{display:block;width:100%}.toc .list{display:none;max-height:60vh;overflow:auto}.toc.show .list{display:block}.toc input{margin-top:10px}.hero-s{flex-direction:column;align-items:stretch;padding:22px}article{padding:6px 18px 24px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="header-spacer" aria-hidden="true"></div><nav class="nav-pill"><a class="nav-link" href="index.html"><svg class="ui-icon ui-home" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.8V21h13V9.8"/><path d="M9.5 21v-6h5v6"/></svg> Главная</a><a class="nav-link " href="overview.html"><svg class="ui-icon ui-grid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg> Обзор</a><a class="nav-link " href="pricing.html"><svg class="ui-icon ui-card" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18"/><path d="M7 14h4"/></svg> Цены</a><a class="nav-link " href="faq.html"><svg class="ui-icon ui-question" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.2a2.7 2.7 0 1 1 4.1 2.3c-1.2.7-1.8 1.2-1.8 2.6"/><path d="M12 17.2h.01"/></svg> FAQ</a><a class="nav-link " href="media.html"><svg class="ui-icon ui-media" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.4"/><path d="m4 17 5-5 3.5 3 2.5-2.5 5 4.5"/></svg> Медиа</a></nav><div class="top-actions"><button class="icon-btn" id="themeToggle" aria-label="Переключить тему"><svg class="ui-icon ui-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg></button><a class="btn btn-light" href="login.html"><svg class="ui-icon ui-login" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v14h-6"/><path d="m11 8-4 4 4 4"/><path d="M7 12h10"/></svg>Войти</a></div></header>
+<main class="main">
+<div class="hero-s panel"><div><a class="back" href="timofeentuzguard.html">Назад в кабинет</a><h1>VoidWare Scripts</h1><p>Скрипты пишутся на Kotlin (.kts или .kt), клиент компилирует их прямо во время игры. Один файл — один скрипт. Версия API: 1.</p></div>
+<!-- ============================================================
+     ССЫЛКА НА СКАЧИВАНИЕ: замените href ниже на свою.
+     ============================================================ -->
+<a class="btn btn-primary" id="scriptDownload" href="https://example.com/PASTE-YOUR-LINK-HERE" target="_blank" rel="noopener noreferrer">Скачать скрипт</a>
+</div>
+<div class="docs">
+<aside class="toc panel" id="toc"><button class="btn btn-ghost tocbtn" type="button">Разделы</button><input type="search" id="q" placeholder="Найти раздел" aria-label="Найти раздел"><nav class="list"><h3>Начало</h3><div class="grp"><a class="top" href="#s1">Что можно сделать</a><div class="subs"></div></div><div class="grp"><a class="top" href="#s2">Где лежат файлы</a><div class="subs"></div></div><div class="grp"><a class="top" href="#s3">Вкладка Scripts в ClickGUI</a><div class="subs"></div></div><div class="grp"><a class="top" href="#s4">Первый скрипт</a><div class="subs"><a href="#s4-1">Самый маленький скрипт</a><a href="#s4-2">Куда уходят сообщения и ошибки</a></div></div><h3>Основы</h3><div class="grp"><a class="top" href="#s5">Как устроен скрипт</a><div class="subs"><a href="#s5-1">Обёртка и область видимости</a><a href="#s5-2">Метаданные скрипта</a><a href="#s5-3">Хуки жизненного цикла</a><a href="#s5-4">Проверка версии API</a></div></div><div class="grp"><a class="top" href="#s6">Настройки</a><div class="subs"><a href="#s6-1">Два способа работы</a><a href="#s6-2">Общее у всех настроек</a><a href="#s6-3">Типы настроек</a><a href="#s6-4">Единицы (Postfixes)</a><a href="#s6-5">Получить все значения сразу</a></div></div><div class="grp"><a class="top" href="#s7">События</a><div class="subs"><a href="#s7-1">Подписка</a><a href="#s7-2">Отмена событий</a><a href="#s7-3">Отправка/исполнение обработчиков</a><a href="#s7-4">Список событий</a></div></div><div class="grp"><a class="top" href="#s8">Таймеры и отложенные вызовы</a><div class="subs"></div></div><div class="grp"><a class="top" href="#s9">Команды</a><div class="subs"></div></div><h3>Игровой API</h3><div class="grp"><a class="top" href="#s10">Игровые данные и действия</a><div class="subs"><a href="#s10-1">player — свой игрок</a><a href="#s10-2">world — мир</a><a href="#s10-3">raycast — лучи и прицел</a><a href="#s10-4">Hit — результат луча</a><a href="#s10-5">BlockRef — блок</a><a href="#s10-6">EntityRef — сущность</a><a href="#s10-7">ItemRef — предмет</a><a href="#s10-8">Vec — вектор</a><a href="#s10-9">Box — коробка</a><a href="#s10-10">Angles</a><a href="#s10-11">Colors — цвета (ARGB Int)</a><a href="#s10-12">Side, Hand, Key, KeyAction, ScreenKind</a><a href="#s10-13">rotations — повороты</a><a href="#s10-14">aim — плавное наведение</a><a href="#s10-15">combat — бой и использование</a><a href="#s10-16">interaction — блоки и действия</a><a href="#s10-17">control — движение</a><a href="#s10-18">filters — удобные обёртки над world.entities</a></div></div><div class="grp"><a class="top" href="#s11">Инвентарь, слоты и руки</a><div class="subs"><a href="#s11-1">Нумерация слотов</a><a href="#s11-2">inventory</a><a href="#s11-3">slots и Slot</a><a href="#s11-4">held — выбранный слот / рука</a><a href="#s11-5">inventory.batch — очередь действий</a></div></div><div class="grp"><a class="top" href="#s12">Сообщения, логи, уведомления, клиент</a><div class="subs"><a href="#s12-1">chat — чат Minecraft</a><a href="#s12-2">log — консоль скриптов</a><a href="#s12-3">notify</a><a href="#s12-4">client</a><a href="#s12-5">game</a><a href="#s12-6">keys — клавиатура и бинды</a><a href="#s12-7">theme</a><a href="#s12-8">timer</a></div></div><h3>Графика</h3><div class="grp"><a class="top" href="#s13">Отрисовка 2D (HUD)</a><div class="subs"></div></div><div class="grp"><a class="top" href="#s14">Отрисовка 3D (мир)</a><div class="subs"></div></div><h3>Справка</h3><div class="grp"><a class="top" href="#s15">Сохранение данных</a><div class="subs"><a href="#s15-1">Настройки скрипта</a><a href="#s15-2">configs — собственные JSON-конфиги</a><a href="#s15-3">assets — текстовые данные только для чтения</a></div></div><div class="grp"><a class="top" href="#s16">Песочница и ограничения</a><div class="subs"><a href="#s16-1">Что проверяется до компиляции</a><a href="#s16-2">Компиляция и загрузка</a><a href="#s16-3">Лимиты выполнения</a><a href="#s16-4">Ошибки и остановка</a></div></div><div class="grp"><a class="top" href="#s17">Примеры</a><div class="subs"><a href="#s17-1">Базовые примеры</a><a href="#s17-2">Шоукейс-примеры (красивые и комплексные)</a><a href="#s17-3">Пример: команда + конфиг</a><a href="#s17-4">Пример: плавный aim + бинд</a><a href="#s17-5">Пример: инвентарный батч</a></div></div><div class="grp"><a class="top" href="#s18">Шпаргалка</a><div class="subs"></div></div><div class="grp"><a class="top" href="#s19">Миграция со старых скриптов</a><div class="subs"></div></div></nav></aside>
+<article class="panel"><p>Скрипты VoidWare — это обычные <strong>Kotlin-файлы</strong> (<code>.kts</code> или <code>.kt</code>), которые клиент компилирует
+встроенным Kotlin-компилятором прямо во время игры. Один файл — один скрипт.</p>
+<p>Скрипт получает доступ к безопасному DSL: настройки, события, команды, игровые данные,
+действия, 2D/3D-отрисовку, таймеры и сохранение конфигов. Доступа к исходникам и классам
+клиента, Minecraft, файловой системе, сети, процессам и рефлексии нет — всё идёт через
+контролируемый API <code>org.blade.api.dsl</code> и <code>org.blade.api</code>.</p>
+<p>Текущая версия API: <strong>1</strong> (<code>ApiVersion.CURRENT</code>).</p>
+<h1 id="s1">Что можно сделать</h1>
+<ul>
+<li><strong>Свой модуль</strong> — настройки, бинд и переключатель во вкладке <strong>Scripts</strong> ClickGUI.</li>
+<li><strong>Реакции на игру</strong> — тики, пре-пост тик игрока, ввод движения, клавиши, пакеты, атака,
+загрузка мира, 2D/3D-рендер.</li>
+<li><strong>Чтение мира</strong> — свой игрок, сущности, блоки, лучи, сундуки, инвентарь, предметы.</li>
+<li><strong>Действия</strong> — атака, использование предметов, установка/ломание блоков, повороты,
+плавное наведение (<code>aim</code>), управление движением, слоты и очередь инвентаря.</li>
+<li><strong>Своя графика</strong> — HUD-элементы через <code>Render2DEvent</code> и геометрия в мире через <code>Render3DEvent</code>.</li>
+<li><strong>Команды</strong> — собственные чат-команды клиента с аргументами и алиасами.</li>
+<li><strong>Данные</strong> — собственные JSON-конфиги и папка <code>assets</code> для текстовых файлов.</li>
+</ul>
+<h1 id="s2">Где лежат файлы</h1>
+<p>Папка клиента (рядом с <code>VoidWare</code> настройками):</p>
+<pre><code>VoidWare/
+  scripts/
+    01_orbit_rings.kts      ← сами скрипты (.kts / .kt)
+    my_script.kts
+    README.md               ← эта документация (обновляется при запуске)
+    assets/                 ← ваши текстовые данные (read-only из скрипта)
+    configs/                ← JSON-конфиги скриптов (configs.save/load)
+  scripts.json              ← сохранённые настройки и автозапуск скриптов
+  script_cache/             ← кэш скомпилированных скриптов
+</code></pre>
+<ul>
+<li>Имя файла без расширения — идентификатор скрипта (например, <code>hello.kts</code> → <code>hello</code>).</li>
+<li>Подпись в меню берётся из <code>name = &quot;...&quot;</code>, если не задана — из имени файла.</li>
+<li>При первом запуске клиент сам кладёт 15 примеров из ресурсов в <code>VoidWare/scripts/</code>
+(только если файла с таким именем ещё нет).</li>
+<li><code>scriptName</code> внутри скрипта возвращает <strong>имя файла с расширением</strong> (<code>hello.kts</code>).</li>
+<li>Сохранение файла на диске не перезагружает скрипт автоматически: нажмите кнопку
+<strong>Refresh</strong> (иконка обновления) во вкладке Scripts или перезапустите клиент.</li>
+</ul>
+<h1 id="s3">Вкладка Scripts в ClickGUI</h1>
+<p>Всё управление скриптами — в разделе <strong>Scripts</strong> меню клиента.</p>
+<ul>
+<li><strong>Список скриптов</strong> слева: клик выбирает скрипт, переключатель справа — запуск/остановка.</li>
+<li><strong>Состояния карточки</strong>: <code>Stopped</code>, <code>Compiling...</code> (идёт компиляция в фоне), <code>Running</code>.</li>
+<li><strong>New script</strong> — создаёт новый <code>.kts</code> из шаблона в <code>VoidWare/scripts/</code>. Имя: латиница,
+цифры, <code>_</code>, <code>-</code>, до 48 символов. Если файл уже существует — покажет ошибку.</li>
+<li><strong>Refresh</strong> — перечитывает папку <code>VoidWare/scripts/</code>: останавливает скрипты, загружает
+заново и запускает обратно те, что были запущены. Настройки сохраняются.</li>
+<li><strong>Delete</strong> — удаляет файл; для защиты нужно нажать два раза подряд (второе нажатие в
+течение ~3 секунд), под кнопкой идёт полоска обратного отсчёта.</li>
+<li><strong>Run / Stop</strong> на карточке выбранного скрипта — то же самое, что переключатель строки.</li>
+<li><strong>Settings</strong> — под карточкой показываются настройки выбранного скрипта:
+<ul>
+<li>чекбокс переключается кликом;</li>
+<li>числовой слайдер — клик по треку;</li>
+<li><code>rangeSlider</code> — два ползунка на треке (клик двигает ближайший конец);</li>
+<li><code>mode</code>/<code>selectable</code> — клик переключает на следующее значение;</li>
+<li><code>color</code> — открывает окно ввода <code>#RRGGBB</code> или <code>#AARRGGBB</code>;</li>
+<li><code>string</code>/<code>input</code> — окно ввода текста;</li>
+<li><code>multi</code> — окно ввода списка через запятую/пробел (<code>A, B</code>);</li>
+<li><code>hotkey</code> — окно ввода имени клавиши (<code>G</code>, <code>F6</code>, <code>Left Shift</code>, пусто = <code>None</code>);</li>
+<li><code>button</code> — кнопка <code>Click</code>, вызывает ваш <code>onClick</code>.</li>
+<li>Скрытые через <code>visibleWhen</code> настройки в списке не показываются.</li>
+</ul>
+</li>
+<li><strong>Console</strong> — вывод компиляции, <code>log.*</code>, ошибок и служебных сообщений. Фильтры:
+<code>All</code>, <code>Warnings</code>, <code>Errors</code>, и переключатель <code>This script</code> (только выбранный скрипт).
+Кнопка очистки консоли — иконка корзины.</li>
+<li><strong>Редактора кода в ClickGUI нет</strong>: откройте <code>.kts</code> в любом текстовом редакторе / IDE,
+сохраните и нажмите <strong>Refresh</strong>.</li>
+</ul>
+<p>Настройки, изменённые в GUI, сразу применяются к запущенному скрипту и сохраняются в
+<code>VoidWare/scripts.json</code>. Запущенные скрипты автоматически стартуют при следующем запуске
+клиента (пока вы их не остановите).</p>
+<h1 id="s4">Первый скрипт</h1>
+<p>Создайте <code>VoidWare/scripts/hello.kts</code>:</p>
+<pre><code class="language-kotlin">name = &quot;Hello&quot;
+description = &quot;Мой первый скрипт&quot;
+key = Key.G
+
+val enabled by checkBox(&quot;Enabled&quot;, true)
+val speed by slider(&quot;Speed&quot;, 3.0, 1.0, 10.0, 0.5).postfix(Postfixes.BLOCKS)
+val accent by colorPicker(&quot;Accent&quot;, Colors.rgba(124, 77, 255, 255))
+
+onEnable {
+    chat.print(&quot;Hello enabled, speed = &quot; + speed)
+}
+
+on&lt;ClientTickEvent&gt; {
+    if (!enabled || !player.inGame()) return@on
+    if (player.health() &lt; 6.0f) {
+        notify(&quot;Low HP&quot;, &quot;Health: &quot; + player.health().toInt())
+    }
+}
+
+on&lt;Render2DEvent&gt; { event -&gt;
+    val render = event.render()
+    render.roundedRect(10.0, 10.0, 140.0, 24.0, 6.0, Colors.rgba(16, 18, 28, 190))
+    render.text(18.0, 16.0, &quot;Hello&quot;, accent, 12.0)
+}
+
+onDisable {
+    aim.stop(true)
+    rotations.release()
+}
+</code></pre>
+<p>Нажмите <strong>Refresh</strong>, затем переключатель у скрипта — карточка пройдёт <code>Compiling...</code> →
+<code>Running</code>. Настройки появятся под карточкой, а сообщение <code>Hello enabled...</code> — в чате.</p>
+<h2 id="s4-1">Самый маленький скрипт</h2>
+<pre><code class="language-kotlin">on&lt;ClientTickEvent&gt; {
+    // выполняется каждый игровой тик, пока скрипт запущен
+}
+</code></pre>
+<p>Пустой файл тоже валиден: он компилируется, появляется в списке и ничего не делает.</p>
+<h2 id="s4-2">Куда уходят сообщения и ошибки</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Куда</th>
+<th>Что попадает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Консоль скриптов (ClickGUI → Scripts → Console)</td>
+<td>ошибки компиляции, ошибки времени выполнения, <code>log.info/warn/error</code>, служебные строки <code>Compiling script...</code> / <code>Script started</code></td>
+</tr>
+<tr>
+<td>Чат Minecraft</td>
+<td>только то, что скрипт сам отправил: <code>chat.print/info/success/error</code>, <code>chat.send</code></td>
+</tr>
+<tr>
+<td>Всплывающие уведомления клиента</td>
+<td><code>notify(title, detail)</code></td>
+</tr>
+<tr>
+<td>Лог Minecraft</td>
+<td>дублируются сообщения движка скриптов</td>
+</tr>
+</tbody>
+</table></div>
+<p>При ошибке в обработчике событие/тик логируется в консоль, после чего скрипт автоматически
+останавливается. Чтобы запустить снова — исправьте код, нажмите <strong>Refresh</strong> и включите скрипт.</p>
+<h1 id="s5">Как устроен скрипт</h1>
+<h2 id="s5-1">Обёртка и область видимости</h2>
+<p>Ваш исходник оборачивается движком в объект:</p>
+<pre><code class="language-kotlin">object ScriptFacade : org.blade.api.dsl.ScriptDsl() {
+    init {
+        // весь ваш код
+    }
+}
+</code></pre>
+<p>Это значит:</p>
+<ul>
+<li>Код верхнего уровня выполняется <strong>один раз</strong> при запуске скрипта (при компиляции/инициализации
+объекта), в контексте запущенного скрипта.</li>
+<li>Все <code>val</code>/<code>var</code> верхнего уровня — локальные свойства внутри <code>init</code>, которые нормально
+захватываются лямбдами <code>on&lt;...&gt;</code>, <code>onEnable</code>, <code>command</code> и т.д.</li>
+<li>Настройки, объявленные на верхнем уровне, регистрируются в момент выполнения <code>init</code>.</li>
+<li>Старые хуки-функции вида <code>fun onTick()</code> <strong>больше не используются</strong> — вместо них DSL-блоки
+<code>onEnable { }</code>, <code>onDisable { }</code>, <code>on&lt;ClientTickEvent&gt; { }</code> и т.д.</li>
+</ul>
+<p>Автоматически доступны импорты:</p>
+<pre><code class="language-kotlin">import org.blade.api.*
+import org.blade.api.dsl.*
+import org.blade.api.events.*
+</code></pre>
+<p>Можно добавить свои разрешённые импорты (например, <code>import kotlin.math.sin</code>) — строки,
+начинающиеся с <code>import </code>, поднимаются в начало файла. Импортировать <code>java.*</code>, <code>javax.*</code>,
+<code>net.minecraft.*</code>, <code>org.blade.*</code> (кроме <code>org.blade.api.*</code>) и опасные пакеты Kotlin нельзя.</p>
+<h2 id="s5-2">Метаданные скрипта</h2>
+<p>Задаются присваиванием свойств в начале скрипта:</p>
+<pre><code class="language-kotlin">name = &quot;My Script&quot;            // подпись в ClickGUI
+description = &quot;Что делает&quot;    // описание под именем
+key = Key.G                   // клавиша вкл/выкл скрипта (работает при закрытом экране)
+</code></pre>
+<ul>
+<li><code>key = Key.NONE</code> (по умолчанию) — бинда нет.</li>
+<li>Клавиша <code>key</code> переключает скрипт: если он остановлен — запускает (идёт компиляция),
+если запущен/компилируется — останавливает. Событие клавиши поглощается.</li>
+<li><code>name</code> и <code>description</code> можно не задавать — тогда в меню будет имя файла и статус.</li>
+</ul>
+<h2 id="s5-3">Хуки жизненного цикла</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Когда вызывается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onEnable { ... }</code></td>
+<td>сразу после успешного запуска и восстановления настроек; ошибка здесь останавливает скрипт</td>
+</tr>
+<tr>
+<td><code>onDisable { ... }</code></td>
+<td>при остановке скрипта (кнопкой, биндом, ошибкой в другом месте)</td>
+</tr>
+<tr>
+<td><code>onUnload { ... }</code></td>
+<td>сразу после <code>onDisable</code> при остановке (последний шанс что-то сделать)</td>
+</tr>
+<tr>
+<td><code>whenInGame { ... }</code></td>
+<td>каждый игровой тик, пока есть игрок и мир (перед <code>onTick</code>/тиками)</td>
+</tr>
+</tbody>
+</table></div>
+<p>После остановки движок сбрасывает подписки на события, таймеры, привязки клавиш, очередь
+инвентаря, HUD-отрисовку и отпускает движение/прицел, которыми управлял рантайм.
+Настройки при этом сохраняются.</p>
+<p>Рекомендуемая чистка в <code>onDisable</code>:</p>
+<pre><code class="language-kotlin">onDisable {
+    aim.stop(true)
+    rotations.release()
+    control.stop()
+    combat.holdLeft(false)
+    combat.holdRight(false)
+    player.sprint(false)
+    player.sneak(false)
+    clearTimers()
+}
+</code></pre>
+<h2 id="s5-4">Проверка версии API</h2>
+<pre><code class="language-kotlin">requireApi(1)
+</code></pre>
+<p>Если скрипт требует версию API выше возможностей клиента, выполнение прервётся с ошибкой
+<code>Script requires API N, client provides 1</code>.</p>
+<h1 id="s6">Настройки</h1>
+<p>Настройки объявляются на верхнем уровне скрипта. Они автоматически появляются в ClickGUI →
+Scripts под выбранным скриптом и сохраняются в <code>VoidWare/scripts.json</code>.</p>
+<h2 id="s6-1">Два способа работы</h2>
+<pre><code class="language-kotlin">// 1. Делегат by — в коде используете обычное значение
+val enabled by checkBox(&quot;Enabled&quot;, true)
+val speed by slider(&quot;Speed&quot;, 3.0, 1.0, 10.0, 0.5).postfix(Postfixes.BLOCKS)
+var mode by mode(&quot;Mode&quot;, &quot;Players&quot;, &quot;Mobs&quot;)
+
+// enabled: Boolean, speed: Double, mode: String
+mode = &quot;Mobs&quot; // работает, если объявлено через var
+
+// 2. Объект настройки — удобно для onChange / ручного set
+val accent = colorPicker(&quot;Accent&quot;, Colors.rgba(124, 77, 255, 255))
+accent.onChange { value -&gt; chat.print(&quot;new color: &quot; + value) }
+</code></pre>
+<p>Если нужен и делегат, и методы настройки, можно сохранить объект:</p>
+<pre><code class="language-kotlin">val speedSetting = slider(&quot;Speed&quot;, 3.0, 1.0, 10.0, 0.5).id(&quot;speed&quot;)
+val speed by speedSetting                 // Double
+speedSetting.onChange { chat.print(&quot;speed = &quot; + it) }
+</code></pre>
+<h2 id="s6-2">Общее у всех настроек</h2>
+<p>У каждого типа есть методы (возвращают сам объект, так что можно чейнить):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>postfix(&quot;b&quot;)</code></td>
+<td>единица измерения справа в GUI (<code>Postfixes.BLOCKS</code> и т.п.)</td>
+</tr>
+<tr>
+<td><code>id(&quot;key&quot;)</code></td>
+<td>явный ключ сохранения <code>[A-Za-z0-9_]{1,48}</code></td>
+</tr>
+<tr>
+<td><code>visibleWhen { enabled }</code></td>
+<td>показывать строку только если условие истинно (проверяется в GUI)</td>
+</tr>
+<tr>
+<td><code>key()</code></td>
+<td>текущий ключ настройки</td>
+</tr>
+<tr>
+<td><code>onChange { ... }</code></td>
+<td>подписка на изменение значения (есть у каждого типа, кроме <code>ButtonSetting</code>; не вызывается при первом объявлении и при установке того же значения)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если не задать <code>.id(...)</code>, ключ генерируется из подписи (хэш). Чтобы настройка не теряла
+сохранённое значение при переименовании подписи, задавайте стабильный <code>id</code>.</p>
+<p>Все значения при установке приводятся к типу (числа ограничиваются <code>min..max</code> и округляются
+к <code>step</code>; строка/режим/список проверяются по допустимым вариантам).</p>
+<p>Вызов настройки как функции (<code>speed()</code>, <code>enabled()</code>, <code>mode()</code>) возвращает текущее значение.
+Также у каждого типа есть <code>get()</code>, <code>set(value)</code>, а у делегата — стандартные <code>getValue/setValue</code>.</p>
+<h2 id="s6-3">Типы настроек</h2>
+<h3>Чекбокс</h3>
+<pre><code class="language-kotlin">val enabled by checkBox(&quot;Enabled&quot;, true)
+val autoJump = checkBox(&quot;Auto Jump&quot;, false).id(&quot;auto_jump&quot;)
+</code></pre>
+<p><code>BooleanSetting</code>: <code>get(): Boolean</code>, <code>set(Boolean)</code>, <code>invoke(): Boolean</code>, <code>onChange { Boolean }</code>.
+Делегат: <code>Boolean</code>.</p>
+<h3>Слайдер (число)</h3>
+<pre><code class="language-kotlin">val speed by slider(&quot;Speed&quot;, 3.0, 1.0, 10.0, 0.5).postfix(Postfixes.BLOCKS)
+val count by slider(&quot;Count&quot;, 5, 1, 20) // Int-перегрузка (step = 1)
+</code></pre>
+<p><code>NumberSetting</code>: <code>get(): Double</code>, <code>toInt()</code>, <code>toFloat()</code>, <code>set(Double)</code>, <code>invoke(): Double</code>,
+<code>onChange { Double }</code>. Делегат: <code>Double</code>.</p>
+<h3>Диапазон (два ползунка)</h3>
+<pre><code class="language-kotlin">val area by rangeSlider(&quot;Area&quot;, 3.0, 6.0, 1.0, 16.0, 0.5).postfix(Postfixes.BLOCKS)
+
+on&lt;ClientTickEvent&gt; {
+    if (player.health() in area) notify(&quot;HP in range&quot;, &quot;&quot;)
+}
+</code></pre>
+<p><code>RangeSetting</code>: <code>get(): FloatRange</code>, <code>set(FloatRange)</code>, <code>set(from, to)</code>, <code>invoke(): FloatRange</code>,
+<code>onChange { FloatRange }</code>. Делегат: <code>FloatRange</code>.</p>
+<p><code>FloatRange</code>:</p>
+<ul>
+<li><code>from</code>, <code>to</code> — <code>Float</code> (порядок как задали)</li>
+<li><code>start</code>, <code>endInclusive</code> — нормализованный закрытый диапазон</li>
+<li><code>contains(Float)</code>, <code>contains(Double)</code>, <code>contains(Int)</code> — работает оператор <code>in</code></li>
+<li><code>fromDouble()</code>, <code>toDouble()</code></li>
+</ul>
+<h3>Строка</h3>
+<pre><code class="language-kotlin">val label by input(&quot;Label&quot;, &quot;VoidWare&quot;)
+val labelSetting = input(&quot;Label&quot;, &quot;VoidWare&quot;)
+</code></pre>
+<p><code>StringSetting</code>: <code>get()/set()/invoke()</code>, <code>onChange { String }</code>. Делегат: <code>String</code>.</p>
+<h3>Выбор одного варианта</h3>
+<pre><code class="language-kotlin">val target by mode(&quot;Target&quot;, &quot;players&quot;, &quot;mobs&quot;)            // vararg-варианты
+val mode2 by selectable(&quot;Mode&quot;, listOf(&quot;Normal&quot;, &quot;Quiet&quot;), &quot;Normal&quot;)
+val modeSetting = mode(&quot;Mode&quot;, listOf(&quot;A&quot;, &quot;B&quot;), &quot;A&quot;)
+</code></pre>
+<p><code>ModeSetting</code>: <code>get(): String</code>, <code>set(String)</code>, <code>invoke(): String</code>, <code>matches(value)</code> (без учёта
+регистра), <code>onChange { String }</code>. Делегат: <code>String</code>.</p>
+<h3>Мультивыбор</h3>
+<pre><code class="language-kotlin">val extras by multiSelect(&quot;Extras&quot;, listOf(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;), listOf(&quot;A&quot;))
+val comboBox = combo(&quot;Flags&quot;, listOf(&quot;X&quot;, &quot;Y&quot;), listOf(&quot;X&quot;, &quot;Y&quot;))
+
+on&lt;ClientTickEvent&gt; {
+    if (&quot;A&quot; in extras) { /* выбрано */ }
+}
+</code></pre>
+<p><code>MultiSetting</code>: <code>get(): List&lt;String&gt;</code>, <code>set(List&lt;String&gt;)</code>, <code>invoke(): List&lt;String&gt;</code>,
+<code>contains(String)</code> (работает оператор <code>in</code>), <code>onChange { List&lt;String&gt; }</code>. Делегат: <code>List&lt;String&gt;</code>.
+Значения, которых нет в списке options, отбрасываются при установке.</p>
+<h3>Цвет</h3>
+<pre><code class="language-kotlin">val accent by colorPicker(&quot;Accent&quot;, Colors.rgba(124, 77, 255, 255))
+val plain = colorPicker(&quot;Plain&quot;, 0xFFFFFFFF.toInt())
+</code></pre>
+<p>Цвет — ARGB <code>Int</code> (<code>0xAARRGGBB</code>). <code>ColorSetting</code>: <code>get()/set()/invoke()</code>, <code>onChange { Int }</code>.
+Делегат: <code>Int</code>.</p>
+<h3>Хоткей</h3>
+<pre><code class="language-kotlin">val activate by hotkey(&quot;Activate&quot;, Key.R)
+val activateSetting = hotkey(&quot;Activate&quot;, Key.R).onPress {
+    chat.print(&quot;hotkey pressed&quot;)
+}
+</code></pre>
+<p><code>HotkeySetting</code>: <code>get(): Int</code> (код клавиши), <code>set(Int)</code>, <code>invoke(): Int</code>, <code>asKey(): Key</code>,
+<code>onPress { ... }</code>, <code>onChange { Int }</code>. Делегат: <code>Int</code>.</p>
+<p><code>onPress</code> срабатывает при нажатии клавиши, равной текущему значению хоткея, пока скрипт
+запущен; нажатие поглощается. В GUI хоткей редактируется вводом имени клавиши
+(<code>Key.fromName</code>: <code>G</code>, <code>F6</code>, <code>Left Shift</code>, <code>Space</code>, ...; пусто / <code>none</code> = <code>Key.NONE</code>).</p>
+<h3>Кнопка</h3>
+<pre><code class="language-kotlin">val clickMe = button(&quot;Click me&quot;) {
+    chat.print(&quot;clicked&quot;)
+}
+clickMe.click()      // вызвать действие программно
+clickMe.invoke()     // то же самое
+
+val trigger = button(&quot;Trigger&quot;) { notify(&quot;Hello&quot;, &quot;button&quot;) }
+trigger.click()
+</code></pre>
+<p><code>ButtonSetting</code>: <code>click()</code>, <code>invoke()</code> — вызывает действие. В GUI отображается кнопка
+<code>Click</code>. Значение настройки не хранит ничего значимого, в конфиге оно не сохраняется;
+<code>by</code> для кнопки не используется (это не делегат).</p>
+<h2 id="s6-4">Единицы (<code>Postfixes</code>)</h2>
+<pre><code class="language-kotlin">Postfixes.PERCENT      // &quot;%&quot;
+Postfixes.DEGREES      // &quot;°&quot;
+Postfixes.SECONDS      // &quot;s&quot;
+Postfixes.TICKS        // &quot;t&quot;
+Postfixes.BLOCKS       // &quot;b&quot;
+Postfixes.MS           // &quot;ms&quot;
+Postfixes.MULTIPLIER   // &quot;x&quot;
+Postfixes.HEALTH       // &quot;hp&quot;
+</code></pre>
+<h2 id="s6-5">Получить все значения сразу</h2>
+<pre><code class="language-kotlin">val values: Map&lt;String, Any?&gt; = settings()
+</code></pre>
+<h1 id="s7">События</h1>
+<h2 id="s7-1">Подписка</h2>
+<pre><code class="language-kotlin">val sub = on&lt;ClientTickEvent&gt; {
+    // ...
+}
+
+on&lt;Render2DEvent&gt; { event -&gt;
+    // ...
+}
+
+// Не реагировать, если событие уже отменено другим обработчиком:
+on&lt;AttackEvent&gt;(ignoreCancelled = true) { event -&gt; /* ... */ }
+
+// Отписаться вручную:
+sub.cancel()
+</code></pre>
+<ul>
+<li><code>on&lt;T&gt; { event -&gt; ... }</code> возвращает <code>Subscription</code> с методом <code>cancel()</code>.</li>
+<li>Внутри лямбды доступен <code>return@on</code> для раннего выхода.</li>
+<li><code>ignoreCancelled = true</code> пропускает вызов, если событие уже отменено.</li>
+<li>Подписки живут до остановки скрипта; отписка вручную — <code>Subscription.cancel()</code>.</li>
+<li>Если обработчик бросит исключение, оно попадёт в консоль и скрипт остановится.</li>
+</ul>
+<h2 id="s7-2">Отмена событий</h2>
+<p>Наследники <code>CancellableEvent</code> (<code>AttackEvent</code>, <code>KeyEvent</code>, <code>PacketReceiveEvent</code>,
+<code>PacketSendEvent</code>) умеют:</p>
+<pre><code class="language-kotlin">event.cancel()      // отменить
+event.cancelled()   // true, если уже отменено
+</code></pre>
+<h2 id="s7-3">Отправка/исполнение обработчиков</h2>
+<p>Обработчики вызываются синхронно из соответствующего события игры. Не делайте в них
+тяжёлую работу (долгие циклы, ожидание) — иначе просядет клиентский тик/кадр. Тяжёлое
+считайте по частям в <code>ClientTickEvent</code> или через таймеры.</p>
+<h2 id="s7-4">Список событий</h2>
+<h3><code>ClientTickEvent</code></h3>
+<p>Каждый игровой тик (даже до входа в мир). Удобно для логики, которая должна идти всегда.
+Полей нет.</p>
+<pre><code class="language-kotlin">on&lt;ClientTickEvent&gt; {
+    if (!player.inGame()) return@on
+    // ...
+}
+</code></pre>
+<h3><code>PrePlayerTickEvent</code>, <code>PlayerTickEvent</code>, <code>PostPlayerTickEvent</code></h3>
+<p>Тик игрока:</p>
+<ul>
+<li>до обработки тика игрока вызываются <code>PrePlayerTickEvent</code>, затем <code>PlayerTickEvent</code>;</li>
+<li>после обработки — <code>PostPlayerTickEvent</code>.</li>
+</ul>
+<p>Полей нет.</p>
+<h3><code>MoveInputEvent</code></h3>
+<p>Ввод движения игрока (клавиши WASD, прыжок, шифт, спринт). Не отменяемое — можно менять
+поля, и изменённый ввод уйдёт в игру.</p>
+<pre><code class="language-kotlin">on&lt;MoveInputEvent&gt; { input -&gt;
+    if (input.sneak()) input.setSprint(false)
+    // input.forward(), backward(), left(), right(), jump(), sneak(), sprint()
+    // input.setForward(true), setBackward(...), setLeft(...), setRight(...)
+    // input.setJump(...), setSneak(...), setSprint(...)
+    // input.moving(), input.forwardImpulse(), input.strafeImpulse()
+}
+</code></pre>
+<h3><code>Render2DEvent</code></h3>
+<p>Отрисовка интерфейса. Поля и методы:</p>
+<ul>
+<li><code>render()</code> — объект <code>Render</code> для 2D-рисования;</li>
+<li><code>width()</code>, <code>height()</code> — размер экрана в GUI-координатах;</li>
+<li><code>tickDelta()</code> — частичный тик.</li>
+</ul>
+<pre><code class="language-kotlin">on&lt;Render2DEvent&gt; { event -&gt;
+    val render = event.render()
+    // см. раздел «Отрисовка 2D»
+}
+</code></pre>
+<h3><code>Render3DEvent</code></h3>
+<p>Отрисовка геометрии в мире:</p>
+<ul>
+<li><code>render()</code> — объект <code>Render3D</code>;</li>
+<li><code>tickDelta()</code> — частичный тик.</li>
+</ul>
+<h3><code>PacketReceiveEvent</code> (отменяемое)</h3>
+<p>Входящий пакет (фаза PRE). Поля/методы:</p>
+<ul>
+<li><code>packet()</code> / <code>name()</code> — простое имя класса пакета, например <code>ClientboundSystemChatPacket</code>;</li>
+<li><code>text()</code> / <code>chat()</code> — текст чата для <code>ClientboundSystemChatPacket</code> и
+<code>ClientboundPlayerChatPacket</code>, иначе пустая строка;</li>
+<li><code>overlay()</code> — true для overlay-сообщения (actionbar).</li>
+</ul>
+<p><code>event.cancel()</code> не даёт пакету обработаться. Отмена работает до обработки пакета игрой.</p>
+<pre><code class="language-kotlin">on&lt;PacketReceiveEvent&gt; { event -&gt;
+    if (event.packet() == &quot;ClientboundSystemChatPacket&quot; &amp;&amp; event.text().contains(&quot;hello&quot;)) {
+        chat.print(&quot;seen hello&quot;)
+    }
+}
+</code></pre>
+<h3><code>PacketSendEvent</code> (отменяемое)</h3>
+<p>Исходящий пакет (фаза PRE). <code>packet()</code>/<code>name()</code> — простое имя класса, <code>text()</code>/<code>chat()</code> —
+для чат-пакетов (в текущей реализации обычно пустая строка). <code>event.cancel()</code> отменяет
+отправку пакета.</p>
+<h3><code>KeyEvent</code> (отменяемое)</h3>
+<p>Ввод с клавиатуры:</p>
+<ul>
+<li><code>key()</code> — <code>Key</code> (или <code>Key.NONE</code>, если код не сопоставлен);</li>
+<li><code>keyCode()</code> — сырой GLFW-код;</li>
+<li><code>mods()</code> — модификаторы;</li>
+<li><code>action()</code> — <code>KeyAction.PRESS</code>, <code>KeyAction.RELEASE</code>, <code>KeyAction.REPEAT</code>;</li>
+<li><code>mouse()</code> — <code>false</code> для клавиатуры;</li>
+<li><code>pressed()</code> — true для <code>PRESS</code> и <code>REPEAT</code>;</li>
+<li><code>released()</code> — true для <code>RELEASE</code>;</li>
+<li><code>matches(Key.G)</code> — совпадает ли клавиша.</li>
+</ul>
+<p><code>event.cancel()</code> поглощает нажатие.</p>
+<pre><code class="language-kotlin">on&lt;KeyEvent&gt; { event -&gt;
+    if (event.pressed() &amp;&amp; event.key() == Key.G) {
+        // ...
+    }
+}
+
+// mods() — сырая битовая маска модификаторов GLFW (Shift = 1, Ctrl = 2, Alt = 4)
+on&lt;KeyEvent&gt; { event -&gt;
+    if (event.pressed() &amp;&amp; event.keyCode() == keys.code(&quot;g&quot;) &amp;&amp; event.mods() != 0) {
+        // нажатие с любым модификатором
+    }
+}
+</code></pre>
+<h3><code>WorldLoadEvent</code></h3>
+<p>Загрузка мира/вход на сервер. <code>dimension()</code> — идентификатор измерения
+(например, <code>minecraft:overworld</code>). Не отменяемое.</p>
+<pre><code class="language-kotlin">on&lt;WorldLoadEvent&gt; { event -&gt;
+    chat.print(&quot;Joined &quot; + event.dimension())
+}
+</code></pre>
+<h3><code>AttackEvent</code> (отменяемое)</h3>
+<p>Перед атакой игрока по сущности:</p>
+<ul>
+<li><code>target()</code> — <code>EntityRef</code> атакуемой сущности;</li>
+<li><code>targetId()</code> — её id (или <code>-1</code>).</li>
+</ul>
+<p><code>event.cancel()</code> отменяет удар.</p>
+<pre><code class="language-kotlin">on&lt;AttackEvent&gt; { event -&gt;
+    val target = event.target() ?: return@on
+    if (target.isPlayer()) chat.print(&quot;attacking &quot; + target.name())
+}
+</code></pre>
+<h1 id="s8">Таймеры и отложенные вызовы</h1>
+<pre><code class="language-kotlin">after(20) { chat.print(&quot;через 20 тиков&quot;) }       // один раз через N игровых тиков
+afterMillis(500) { chat.print(&quot;через 500 мс&quot;) }  // один раз через N мс
+every(1000) { chat.print(&quot;каждую секунду&quot;) }     // повторяется
+clearTimers()                                     // сбросить все таймеры скрипта
+</code></pre>
+<ul>
+<li><code>after(ticks)</code> привязан к игровым тикам (<code>timer.ticks()</code>).</li>
+<li><code>every(ms)</code> и <code>afterMillis(ms)</code> проверяются раз в тик; минимальный период — 10 мс
+(меньше станет 10 мс). За один тик выполняется не более 8 интервалов.</li>
+<li>Таймеры автоматически очищаются при остановке скрипта.</li>
+<li>Объект <code>timer</code> предоставляет то же самое: <code>timer.after</code>, <code>timer.every</code>, <code>timer.once(ms)</code>,
+<code>timer.clear()</code>, <code>timer.ticks()</code>.</li>
+</ul>
+<pre><code class="language-kotlin">onEnable {
+    every(500) {
+        if (inGame) log.info(&quot;tick &quot; + timer.ticks())
+    }
+}
+</code></pre>
+<p>Для выполнения кода в главном потоке из другого (если вы используете что-то асинхронное —
+хотя в DSL обычно всё и так в главном потоке):</p>
+<pre><code class="language-kotlin">onClientThread { /* главный поток клиента */ }
+client.runOnMain { /* то же самое */ }
+</code></pre>
+<h1 id="s9">Команды</h1>
+<p>Скрипт может зарегистрировать чат-команды клиента. Вводятся в чате с префиксом команд
+клиента (по умолчанию <code>.</code>; префикс меняется командой клиента / настройками клиента):</p>
+<pre><code class="language-kotlin">command(&quot;echo&quot;) {
+    usage = &quot;/echo &lt;text...&gt;&quot;
+    alias(&quot;e&quot;, &quot;say2&quot;)
+
+    runs { args -&gt;
+        if (args.isEmpty()) {
+            chat.error(usage)
+            return@runs
+        }
+        chat.print(args.joinToString(&quot; &quot;))
+    }
+
+    &quot;status&quot; runs {
+        chat.print(&quot;Все ок&quot;)
+    }
+
+    sub(&quot;repeat&quot;, &quot;&lt;n&gt; &lt;text...&gt;&quot;) { args -&gt;
+        val n = args.firstOrNull()?.toIntOrNull() ?: return@sub
+        val text = args.drop(1).joinToString(&quot; &quot;)
+        repeat(n.coerceIn(1, 10)) { chat.print(text) }
+    }
+}
+</code></pre>
+<ul>
+<li><code>command(name) { ... }</code> регистрирует команду (имя без <code>/</code>).</li>
+<li><code>usage = &quot;...&quot;</code> — сообщение при отсутствии подкоманды/действия.</li>
+<li><code>alias(&quot;a&quot;, &quot;b&quot;)</code> — алиасы.</li>
+<li><code>runs { args -&gt; ... }</code> — действие по умолчанию (корень команды).</li>
+<li><code>&quot;sub&quot; runs { args -&gt; ... }</code> — подкоманда через инфиксный <code>runs</code>; аргументы после неё.</li>
+<li><code>sub(&quot;name&quot;, &quot;usage&quot;) { args -&gt; ... }</code> — то же самое явно.</li>
+<li><code>args</code> — <code>List&lt;String&gt;</code>, разобранный по пробелам с поддержкой кавычек <code>&quot;...&quot;</code> / <code>'...'</code>,
+без имени команды и подкоманды.</li>
+<li>Команды активны только у запущенных скриптов. Команды с одинаковым именем у разных
+скриптов обрабатываются по порядку загрузки.</li>
+<li>Если у команды нет действия подкоманды — в чат выводится <code>usage</code> красным.</li>
+</ul>
+<p>Пример: <code>.echo hello world</code> или <code>.e status</code>.</p>
+<h1 id="s10">Игровые данные и действия</h1>
+<p>Все обёртки доступны как свойства <code>ScriptDsl</code>: <code>player</code>, <code>world</code>, <code>inventory</code>, <code>slots</code>,
+<code>held</code>, <code>interaction</code>, <code>raycast</code>, <code>rotations</code>, <code>aim</code>, <code>combat</code>, <code>control</code>, <code>filters</code>, <code>chat</code>,
+<code>log</code>, <code>client</code>, <code>game</code>, <code>keys</code>, <code>theme</code>, <code>timer</code>, <code>configs</code>, <code>assets</code>.
+Также есть <code>inGame</code>, <code>scriptName</code>, <code>settings()</code>, <code>requireApi(version)</code>, <code>notify(title, detail)</code>.</p>
+<h2 id="s10-1"><code>player</code> — свой игрок</h2>
+<pre><code class="language-kotlin">player.inGame()               // есть игрок и мир
+player.ref()                  // EntityRef? снимок себя (null вне игры)
+player.position() / player.pos()
+player.eyePosition()
+player.look()                 // вектор взгляда
+player.x() / y() / z()
+player.yaw() / pitch()
+
+player.health()               // Float (0 без игрока)
+player.maxHealth()
+player.absorption()
+player.saturation()
+player.food()                 // Int
+player.armor()                // Int
+
+player.alive()
+player.onGround()
+player.sprinting()
+player.sneaking()
+player.flying()               // полёт / транспорт
+player.riding()
+player.usingItem()
+
+player.velocity()             // Vec
+player.blockReach()           // дальность по блокам
+player.entityReach()          // дальность по сущностям
+player.attackStrength()       // 0..1, готовность удара
+
+player.name() / player.uuid() / player.gameMode()  // &quot;survival&quot; / &quot;creative&quot; / &quot;spectator&quot;
+player.box()                  // Box
+
+player.heldItem(Hand.MAIN_HAND) // ItemRef (Hand.OFF_HAND для левой)
+player.selectedSlot()         // 0..8
+player.selectSlot(hotbar)     // Boolean
+player.inventory()            // List&lt;ItemRef&gt; (0..40)
+player.findItem(&quot;minecraft:diamond&quot;) // индекс слота или -1
+
+player.swing(Hand.MAIN_HAND)  // Boolean
+player.sprint(on = true)      // setSprinting (не сбрасывается автоматически — верните false в onDisable)
+player.sneak(on = true)       // setShiftKeyDown (не сбрасывается автоматически — верните false в onDisable)
+player.jump()                 // мгновенный прыжок, если игрок на земле (Boolean)
+player.closeScreen()          // закрыть текущий экран / контейнер
+player.stopUsingItem()
+</code></pre>
+<blockquote>
+<p><code>player.sneak(true)</code> и <code>player.sprint(true)</code> меняют состояние игрока напрямую и не
+отслеживаются рантаймом — сбрасывайте их вручную (<code>player.sneak(false)</code>,
+<code>player.sprint(false)</code>). <code>player.jump()</code> сразу прыгает, если <code>player.onGround()</code>, и
+возвращает <code>false</code> в воздухе. Для удержания клавиш используйте <code>control.jumpKey</code> /
+<code>control.sneakKey</code> — они учитываются в <code>heldKeys</code> и отпускаются при остановке скрипта.</p>
+</blockquote>
+<h2 id="s10-2"><code>world</code> — мир</h2>
+<pre><code class="language-kotlin">world.blockAt(x, y, z)        // BlockRef (null, если нет мира)
+world.blockAt(Vec)            // BlockRef (координаты округляются вниз)
+world.block(Vec)              // псевдоним blockAt
+world.isLoaded(Vec)           // загружен ли чанк в точке
+world.isFree(Box)             // нет ли живых/видимых сущностей в боксе
+
+world.raycast(from, to)       // Hit (только блоки)
+world.canSee(from, to)        // Boolean (нет блоков на отрезке)
+
+world.entities(radius = 6.0, kind = &quot;all&quot;)  // ближайшие первыми, без себя
+world.players(radius = 64.0)   // kind = &quot;players&quot;
+world.mobs(radius = 6.0)       // kind = &quot;mobs&quot;
+world.hostiles(radius = 6.0)   // kind = &quot;hostile&quot;
+world.passives(radius = 6.0)   // kind = &quot;passive&quot;
+world.items(radius = 6.0)      // kind = &quot;items&quot;
+world.nearest(radius = 6.0, kind = &quot;living&quot;) // EntityRef?
+
+world.entityById(id)           // EntityRef?
+world.entityByUuid(uuid)       // EntityRef? (ищет игрока по UUID)
+
+world.chests()                 // List&lt;Vec&gt; — позиции сундуков (блоки сундуков)
+world.dimension()              // &quot;minecraft:overworld&quot; и т.п.
+world.time() / world.dayTime() // игровое время (game time)
+world.raining()
+world.difficulty()             // &quot;PEACEFUL&quot; / &quot;EASY&quot; / ...
+</code></pre>
+<p>Значения <code>kind</code> для <code>entities</code>/<code>nearest</code>/<code>filters</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>kind</th>
+<th>Кто попадает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;players&quot;</code></td>
+<td>игроки (кроме себя)</td>
+</tr>
+<tr>
+<td><code>&quot;mobs&quot;</code>, <code>&quot;living&quot;</code></td>
+<td>живые сущности (для <code>entities</code> — без игроков; <code>nearest</code> по умолчанию <code>living</code> включает и игроков)</td>
+</tr>
+<tr>
+<td><code>&quot;hostile&quot;</code>, <code>&quot;monsters&quot;</code></td>
+<td>враждебные мобы</td>
+</tr>
+<tr>
+<td><code>&quot;passive&quot;</code>, <code>&quot;animals&quot;</code></td>
+<td>мирные живые сущности</td>
+</tr>
+<tr>
+<td><code>&quot;items&quot;</code></td>
+<td>выпавшие предметы</td>
+</tr>
+<tr>
+<td><code>&quot;all&quot;</code>, <code>&quot;any&quot;</code></td>
+<td>все живые сущности</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Сущности сортируются по расстоянию от игрока, радиус минимум 1 блок.</li>
+<li><code>world.chests()</code> использует инкрементальный кэш: сканирует только <strong>загруженные</strong> чанки
+в радиусе прогрузки (не более 64 чанков за тик, до 1024 сундуков), никогда не генерирует
+новые чанки. Первые тики после захода могут быть неполными, пока кэш обойдёт чанки.</li>
+<li><code>world.entityByUuid</code> умеет находить только игроков (<code>level.getPlayerByUUID</code>).</li>
+</ul>
+<h2 id="s10-3"><code>raycast</code> — лучи и прицел</h2>
+<pre><code class="language-kotlin">raycast.crosshair(reach = 4.5)   // Hit по направлению взгляда (блоки + сущности)
+raycast.blocks(from, to)         // Hit (только блоки; = world.raycast)
+raycast.canSee(from, to)         // Boolean
+raycast.anglesTo(Vec)            // Angles(yaw, pitch) от глаз игрока к точке
+
+combat.crosshair()               // Hit по текущему hitResult игры (блок/сущность)
+combat.target()                  // EntityRef? сущность под прицелом
+</code></pre>
+<h2 id="s10-4"><code>Hit</code> — результат луча</h2>
+<pre><code class="language-kotlin">when (val hit = raycast.crosshair()) {
+    Hit.Miss -&gt; { /* ни во что не попали */ }
+    is Hit.OnBlock -&gt; {
+        hit.block          // BlockRef
+        hit.blockPosition  // Vec — координаты блока
+        hit.position       // Vec — точка попадания
+        hit.side           // Side — сторона блока
+    }
+    is Hit.OnEntity -&gt; {
+        hit.entity         // EntityRef
+        hit.position       // Vec — точка попадания
+    }
+}
+</code></pre>
+<p>Также доступны свойства <code>hit.isBlock</code>, <code>hit.isEntity</code>, <code>hit.isMiss</code>.</p>
+<h2 id="s10-5"><code>BlockRef</code> — блок</h2>
+<pre><code class="language-kotlin">val block = world.blockAt(player.position())
+block.x() / block.y() / block.z()
+block.position()      // Vec
+block.id()            // &quot;minecraft:stone&quot;
+block.isA(&quot;stone&quot;)    // сравнение с или без namespace
+block.air()
+block.solid()
+block.blocksMovement()
+block.replaceable()
+block.liquid()
+block.light()         // светимость состояния
+block.hardness()      // скорость разрушения
+</code></pre>
+<h2 id="s10-6"><code>EntityRef</code> — сущность</h2>
+<p>Снимок сущности на момент получения (позиции/здоровье не обновляются сами — запрашивайте
+свежий список снова; <code>aim.follow</code> и <code>render.entityBox</code> работают по id живой сущности).</p>
+<pre><code class="language-kotlin">e.id() / e.uuid() / e.name() / e.type()  // type: &quot;minecraft:zombie&quot;
+e.x() / y() / z()
+e.position()          // Vec
+e.eyePosition()       // Vec
+e.yaw() / pitch()
+e.velocityVec()       // Vec
+e.box()               // Box
+e.width() / height() / eyeHeight()
+e.distanceTo(Vec) / e.distanceTo(EntityRef) / e.distanceTo(x, y, z)
+
+e.health() / maxHealth() / absorption() / armor()
+e.food() / saturation()
+e.alive() / dead()
+e.onGround() / sprinting() / crouching() / riding() / usingItem()
+e.inWater() / inLava() / onFire() / invisible()
+e.isPlayer() / isLiving() / isSelf()
+e.baby() / creative() / spectator()
+e.selectedSlot()
+e.gameMode()          // &quot;survival&quot; / &quot;creative&quot; / &quot;spectator&quot;
+e.gameProfile         // имя профиля для игрока (поле)
+e.isA(&quot;zombie&quot;)       // сравнение типа с/без namespace
+e.asLiving() / asPlayer() // вернуть себя или null, если не подходит
+</code></pre>
+<p>Поля-снимки также доступны напрямую (<code>e.id</code>, <code>e.name</code>, <code>e.health</code>, <code>e.x</code>, ...), но
+удобнее пользоваться методами.</p>
+<h2 id="s10-7"><code>ItemRef</code> — предмет</h2>
+<pre><code class="language-kotlin">val item = player.heldItem()
+item.empty()
+item.id()             // &quot;minecraft:diamond_sword&quot;
+item.isA(&quot;diamond_sword&quot;)
+item.name()           // отображаемое имя
+item.count()
+item.slot()           // индекс слота или -1
+item.damage() / maxDamage()
+item.durabilityPercent() // 0..1 (1.0 если предмет не ломается)
+item.buildable()      // подходит для постройки (solid render, без block entity)
+item.placeable()      // блок с коллизией
+item.food()           // еда
+</code></pre>
+<h2 id="s10-8"><code>Vec</code> — вектор</h2>
+<p>Неизменяемый 3D-вектор. Внимание: это <strong>методы</strong>, а не свойства:</p>
+<pre><code class="language-kotlin">val a = Vec(1.0, 2.0, 3.0)
+val b = Vec.of(0.0, 1.0, 0.0)
+
+a.x() / a.y() / a.z()
+a.add(b) / a.add(1.0, 0.0, 0.0)
+a.subtract(b)
+a.multiply(2.0) / a.divide(2.0) / a.negate()
+a.dot(b)
+a.length() / a.lengthSquared()
+a.distanceTo(b) / a.distanceSquared(b)
+a.normalize()
+a.withY(10.0)
+a.toVec3()
+</code></pre>
+<h2 id="s10-9"><code>Box</code> — коробка</h2>
+<pre><code class="language-kotlin">val box = Box(0.0, 64.0, 0.0, 1.0, 66.0, 1.0)
+val box2 = Box(minVec, maxVec)
+
+box.minX() / minY() / minZ() / maxX() / maxY() / maxZ()
+box.min() / max() / center()   // Vec
+box.width() / height() / depth()
+box.contains(vec)
+box.intersects(other)
+box.inflate(1.5)               // новая коробка больше на 1.5 со всех сторон
+box.offset(deltaVec)           // сдвиг
+</code></pre>
+<h2 id="s10-10"><code>Angles</code></h2>
+<pre><code class="language-kotlin">data class Angles(val yaw: Double, val pitch: Double)
+</code></pre>
+<p>Возвращается из <code>rotations.anglesTo(...)</code> и <code>raycast.anglesTo(...)</code>.</p>
+<h2 id="s10-11"><code>Colors</code> — цвета (ARGB Int)</h2>
+<pre><code class="language-kotlin">Colors.WHITE
+Colors.BLACK
+Colors.TRANSPARENT
+
+Colors.rgb(r, g, b)            // непрозрачный
+Colors.rgba(r, g, b, a)        // r,g,b,a = 0..255
+Colors.withAlpha(color, alpha)
+Colors.accent()                // акцентный цвет темы клиента
+Colors.hud()                   // цвет текста HUD
+Colors.lerpArgb(from, to, t)   // смешать цвета, t = 0..1
+Colors.red(c) / Colors.green(c) / Colors.blue(c) / Colors.alpha(c)
+</code></pre>
+<h2 id="s10-12"><code>Side</code>, <code>Hand</code>, <code>Key</code>, <code>KeyAction</code>, <code>ScreenKind</code></h2>
+<pre><code class="language-kotlin">Side.DOWN / UP / NORTH / SOUTH / WEST / EAST
+Side.fromName(&quot;up&quot;)
+side.dx() / side.dy() / side.dz()
+
+Hand.MAIN_HAND / Hand.OFF_HAND
+
+Key.G, Key.F6, Key.SPACE, Key.LEFT_SHIFT, Key.NONE, ...
+Key.fromCode(71)
+Key.fromName(&quot;G&quot;)
+key.code()           // GLFW code
+key.displayName()    // &quot;G&quot;, &quot;F6&quot;, &quot;Left Shift&quot;, ...
+
+KeyAction.PRESS / RELEASE / REPEAT
+
+ScreenKind.NONE / INVENTORY / CHAT / CONTAINER / OTHER
+</code></pre>
+<p><code>Key</code> содержит буквы <code>A</code>-<code>Z</code>, цифры <code>KEY_0</code>-<code>KEY_9</code>, <code>SPACE</code>, <code>ENTER</code>, <code>TAB</code>, <code>ESCAPE</code>,
+<code>BACKSPACE</code>, <code>DELETE</code>, <code>INSERT</code>, <code>HOME</code>, <code>END</code>, <code>PAGE_UP</code>, <code>PAGE_DOWN</code>, стрелки <code>LEFT/RIGHT/UP/DOWN</code>,
+<code>F1</code>-<code>F12</code>, <code>LEFT_SHIFT</code>, <code>LEFT_CONTROL</code>, <code>LEFT_ALT</code>, <code>RIGHT_SHIFT</code>, <code>RIGHT_CONTROL</code>,
+<code>RIGHT_ALT</code>, <code>CAPS_LOCK</code>, знаки препинания и <code>NONE</code>.</p>
+<h2 id="s10-13"><code>rotations</code> — повороты</h2>
+<pre><code class="language-kotlin">rotations.look(yaw, pitch)       // применить поворот (через RotationContext)
+rotations.lookAt(Vec)            // смотреть на точку в мире
+rotations.lookAt(EntityRef)      // смотреть на сущность
+rotations.anglesTo(Vec)          // Angles(yaw, pitch)
+rotations.release()              // вернуть свободный взгляд игрока
+rotations.active()               // активен ли поворот
+rotations.send(yaw, pitch)       // отправить пакет поворота на сервер
+rotations.serverYaw() / serverPitch() // текущие серверные углы
+</code></pre>
+<p><code>rotations.look*</code> сразу выставляет поворот через систему ротаций клиента. Всегда
+вызывайте <code>rotations.release()</code> в <code>onDisable</code>, если использовали <code>lookAt/look</code> напрямую
+(без <code>aim</code>).</p>
+<h2 id="s10-14"><code>aim</code> — плавное наведение</h2>
+<pre><code class="language-kotlin">aim.follow(entity, speed = 30.0, smooth = 0.5, reach = 4.5, offsetY = 0.0)
+aim.toEntity(entity, speed = 30.0, smooth = 0.5, reach = 4.5, offsetY = 0.0, instant = false)
+aim.toPoint(point, speed = 30.0, smooth = 0.5, reach = 4.5, offsetY = 0.0)
+aim.stop(instant = false)
+aim.active()
+aim.state()   // Map&lt;String, Any?&gt;
+</code></pre>
+<ul>
+<li><code>follow</code> — ведёт прицел к глазам сущности и удерживает его, пока цель жива.</li>
+<li><code>toEntity</code> — ведёт прицел к сущности; с <code>instant = true</code> доворачивает мгновенно.</li>
+<li><code>toPoint</code> — наводит на точку; после достижения плавно отдаёт камеру игроку.</li>
+<li><code>speed</code> — максимальная скорость доворота в градусах за тик (минимум 0.5).</li>
+<li><code>smooth</code> — экспоненциальное сглаживание <code>0.0..0.95</code> (0 — резко, 0.95 — очень плавно).</li>
+<li><code>reach</code> — угловой допуск «достигнуто» в градусах (не дистанция!).</li>
+<li><code>offsetY</code> — смещение точки прицела по вертикали в блоках.</li>
+<li><code>aim.stop()</code> плавно возвращает камеру; <code>aim.stop(true)</code> — мгновенно.</li>
+<li>Одновременно прицелом может владеть только один скрипт; запуск <code>aim</code> из второго
+вернёт <code>false</code>. При остановке скрипта прицел освобождается автоматически.</li>
+<li><code>aim.state()</code> содержит ключи: <code>active</code>, <code>tracking</code>, <code>disengaging</code>, <code>reached</code>,
+<code>targetId</code>, <code>deltaYaw</code>, <code>deltaPitch</code>.</li>
+</ul>
+<pre><code class="language-kotlin">on&lt;ClientTickEvent&gt; {
+    if (!inGame) return@on
+    val target = world.nearest(8.0, &quot;mobs&quot;)
+    if (target == null) aim.stop()
+    else aim.follow(target, speed = 25.0, smooth = 0.6, reach = 2.0)
+}
+</code></pre>
+<h2 id="s10-15"><code>combat</code> — бой и использование</h2>
+<pre><code class="language-kotlin">combat.attack(entity)            // Boolean — ударить сущность
+combat.attackCrosshair()         // Boolean — ударить сущность под прицелом
+combat.crosshair()               // Hit
+combat.target()                  // EntityRef?
+combat.cooldown()                // 0..1 — готовность удара (attack strength)
+
+combat.use(Hand.MAIN_HAND)       // использовать предмет в руке
+combat.useOn(Vec, Side.UP, Hand.MAIN_HAND) // клик по блоку
+combat.useOnCrosshair()          // использовать/взаимодействовать по прицелу
+combat.interact(entity)          // взаимодействовать с сущностью
+
+combat.holdLeft(held = true)     // зажать ЛКМ (false чтобы отпустить)
+combat.holdRight(held = true)    // зажать ПКМ (false чтобы отпустить)
+</code></pre>
+<p><code>holdLeft/holdRight</code> напрямую меняют состояние клавиш атаки/использования и <strong>не</strong> сбрасываются
+автоматически при остановке скрипта — отпускайте вручную в <code>onDisable</code>.</p>
+<h2 id="s10-16"><code>interaction</code> — блоки и действия</h2>
+<pre><code class="language-kotlin">interaction.placeBlock(Vec, Side.UP, Hand.MAIN_HAND)
+interaction.placeBlock(x, y, z, Side.UP, Hand.MAIN_HAND)
+interaction.breakBlock(Vec, Side.UP) // начать ломать блок + свайп
+interaction.breakBlock(x, y, z, Side.UP)
+interaction.swing(Hand.MAIN_HAND)
+interaction.use(Hand.MAIN_HAND)
+interaction.useOn(Vec, Side.UP, Hand.MAIN_HAND)
+interaction.attack(entity)
+interaction.interact(entity)
+</code></pre>
+<h2 id="s10-17"><code>control</code> — движение</h2>
+<pre><code class="language-kotlin">control.forward(on = true)       // зажать/отпустить клавишу
+control.back(on = true)
+control.left(on = true)
+control.right(on = true)
+control.jumpKey(on = true)
+control.sneakKey(on = true)
+control.sprintKey(on = true)
+control.stop()                   // отпустить forward/back/left/right
+
+control.sprint(on = true)        // setSprinting
+control.sneaking(on = true)      // setShiftKeyDown
+control.jump()                   // мгновенный прыжок (если на земле)
+
+control.walkTo(targetVec)        // идти к точке (ставит поворот и держит forward)
+control.velocity(Vec)            // задать deltaMovement
+control.velocity()               // Vec текущей скорости
+</code></pre>
+<ul>
+<li>Клавиши, нажатые через <code>control.*Key</code>, учитываются рантаймом и автоматически
+отпускаются при остановке скрипта. <code>control.sneaking(on)</code>/<code>control.sprint(on)</code> меняют
+состояние игрока напрямую (как <code>player.sneak</code>/<code>player.sprint</code>) и требуют ручного сброса.</li>
+<li><code>control.stop()</code> отпускает только направления <code>forward/back/left/right</code>, не jump/sneak/sprint.</li>
+<li><code>walkTo</code> не отпускает поворот сам — используйте <code>rotations.release()</code> или <code>aim.stop()</code>
+по достижении цели.</li>
+</ul>
+<h2 id="s10-18"><code>filters</code> — удобные обёртки над <code>world.entities</code></h2>
+<pre><code class="language-kotlin">filters.players(radius = 6.0)
+filters.mobs(radius = 6.0)
+filters.hostiles(radius = 6.0)
+filters.passives(radius = 6.0)
+filters.items(radius = 6.0)
+filters.all(radius = 6.0)
+filters.nearest(radius = 6.0, kind = &quot;living&quot;)
+</code></pre>
+<h1 id="s11">Инвентарь, слоты и руки</h1>
+<h2 id="s11-1">Нумерация слотов</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Индексы</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0..8</code></td>
+<td>хотбар (быстрый доступ)</td>
+</tr>
+<tr>
+<td><code>9..35</code></td>
+<td>основной инвентарь</td>
+</tr>
+<tr>
+<td><code>36..39</code></td>
+<td>броня</td>
+</tr>
+<tr>
+<td><code>40</code></td>
+<td>оффхенд (левая рука)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s11-2"><code>inventory</code></h2>
+<pre><code class="language-kotlin">inventory.item(invIndex)            // ItemRef (пустой при неверном индексе)
+inventory.selectedSlot()            // 0..8
+inventory.selectSlot(hotbarSlot)    // 0..8 -&gt; Boolean
+
+inventory.click(invIndex, right = false)    // взять/положить (правый/левый клик)
+inventory.shiftClick(invIndex)              // быстрый перенос
+inventory.drop(invIndex, whole = false)     // выбросить (whole = весь стак)
+inventory.dropHeld(whole = false)           // выбросить предмет в руке
+inventory.swap(invIndex, hotbarSlot)        // обменять с хотбаром 0..8
+
+inventory.find(&quot;minecraft:diamond&quot;)         // Slot? (0..40)
+inventory.findInHotbar(&quot;diamond&quot;)           // Slot? (0..8)
+inventory.findAll(&quot;ender_pearl&quot;)            // List&lt;Slot&gt;
+inventory.busy()                            // есть ли отложенные действия очереди
+</code></pre>
+<p>ID предметов сравниваются через <code>isA</code>: можно писать с namespace (<code>minecraft:diamond</code>) или
+без (<code>diamond</code>). <code>find</code>/<code>findAll</code> перебирают слоты <code>0..40</code>.</p>
+<h2 id="s11-3"><code>slots</code> и <code>Slot</code></h2>
+<pre><code class="language-kotlin">slots.hotbar      // List&lt;Slot&gt; (0..8)
+slots.inventory   // List&lt;Slot&gt; (9..35)
+slots.armor       // List&lt;Slot&gt; (36..39)
+slots.offhand     // Slot(40)
+
+slots.of(index)   // Slot, index 0..40
+slots[index]      // то же самое
+
+slots.selected()  // выбранный слот хотбара 0..8
+slots.select(hotbarSlot)
+slots.using()     // используется ли предмет
+slots.selectSilently(hotbarSlot)  // выбрать и вернуть предыдущий слот, когда безопасно
+slots.restoreWhenSafe(hotbarSlot) // запросить возврат слота при первой возможности
+</code></pre>
+<p><code>Slot</code>:</p>
+<pre><code class="language-kotlin">val slot = slots.hotbar[0]
+slot.index
+slot.item()          // ItemRef
+slot.empty()         // Boolean
+slot.click(right = false)
+slot.shiftClick()
+slot.drop(whole = false)
+slot.swap(hotbarSlot) // обменять этот слот с хотбаром 0..8
+</code></pre>
+<p>Клики по слотам отправляют действия контейнера через <code>handleContainerInput</code>
+(контейнер игрока, как в открытом инвентаре). Используйте их в момент, когда инвентарь
+или контейнер открыт.</p>
+<h2 id="s11-4"><code>held</code> — выбранный слот / рука</h2>
+<pre><code class="language-kotlin">held.selected()          // 0..8
+held.item()              // ItemRef в главной руке
+held.select(hotbarSlot)  // выбрать слот
+held.keep(hotbarSlot)    // псевдоним select
+held.selectSilently(hotbarSlot) // выбрать и вернуть прежний слот, когда можно
+held.restoreWhenSafe(hotbarSlot)
+held.using()             // используется ли предмет
+held.stopUsing()
+</code></pre>
+<p><code>selectSilently</code>/<code>restoreWhenSafe</code> запоминают слот и возвращают его автоматически в тике,
+когда не открыт экран, игрок не использует предмет и не машет рукой.</p>
+<h2 id="s11-5"><code>inventory.batch</code> — очередь действий</h2>
+<pre><code class="language-kotlin">inventory.batch {
+    delay(1)
+    shiftClick(slots.hotbar[0])
+    delay(2)
+    swap(slots.inventory[0], 0)
+    click(slots.hotbar[1], right = true)
+    delay(1)
+    drop(slots.hotbar[2], whole = true)
+    onFinish {
+        chat.print(&quot;batch done&quot;)
+    }
+}
+</code></pre>
+<ul>
+<li><code>delay(ticks)</code> накапливает задержку перед следующим действием.</li>
+<li><code>click</code>, <code>shiftClick</code>, <code>swap</code>, <code>drop</code>, <code>onFinish</code> ставят шаг в очередь.</li>
+<li>Очередь выполняется по игровым тикам (до 8 шагов за тик); очищается при остановке скрипта.</li>
+<li><code>inventory.busy()</code> возвращает <code>true</code>, пока в очереди есть шаги.</li>
+</ul>
+<h1 id="s12">Сообщения, логи, уведомления, клиент</h1>
+<h2 id="s12-1"><code>chat</code> — чат Minecraft</h2>
+<pre><code class="language-kotlin">chat.send(&quot;hello&quot;)            // отправить сообщение в чат (или команду сервера, если начинается с &quot;/&quot;)
+chat.command(&quot;gamemode survival&quot;) // команда серверу (без &quot;/&quot; или с &quot;/&quot; — оба варианта)
+chat.cmd(&quot;time set day&quot;)      // псевдоним command
+
+chat.print(&quot;text&quot;)            // локальное информационное сообщение в чат
+chat.info(&quot;text&quot;)             // псевдоним print
+chat.success(&quot;text&quot;)
+chat.error(&quot;text&quot;)
+chat.clear()                  // очистить чат
+</code></pre>
+<p><code>chat.command</code>/<code>chat.cmd</code> отправляют <strong>команду на сервер</strong> (<code>connection.sendCommand</code>), а не
+команду клиента VoidWare. Для своих команд используйте <code>command(&quot;...&quot;) { ... }</code>.</p>
+<h2 id="s12-2"><code>log</code> — консоль скриптов</h2>
+<pre><code class="language-kotlin">log.info(&quot;info&quot;)      // INFO
+log.warn(&quot;warning&quot;)   // WARN
+log.error(&quot;error&quot;)    // ERROR
+</code></pre>
+<p>Сообщения видны в ClickGUI → Scripts → Console (с фильтрами).</p>
+<h2 id="s12-3"><code>notify</code></h2>
+<pre><code class="language-kotlin">notify(&quot;Title&quot;, &quot;Detail&quot;)
+notify(&quot;Title&quot;) // detail пустой
+</code></pre>
+<p>Показывает всплывающее уведомление клиента (до 8 последних, живут ~5 секунд).</p>
+<h2 id="s12-4"><code>client</code></h2>
+<pre><code class="language-kotlin">client.onThread()      // в главном потоке клиента?
+client.millis()        // System.currentTimeMillis()
+client.nanos()         // System.nanoTime()
+client.tickDelta()     // частичный тик
+client.fps()           // текущий FPS
+client.runOnMain { ... }
+</code></pre>
+<h2 id="s12-5"><code>game</code></h2>
+<pre><code class="language-kotlin">game.inGame()            // есть игрок и мир
+game.screenOpen()        // открыт экран или меню VoidWare
+game.screenKind()        // ScreenKind.NONE / INVENTORY / CHAT / CONTAINER / OTHER
+game.chatOpen()
+game.inventoryOpen()
+game.containerOpen()
+</code></pre>
+<p>Меню VoidWare (ClickGUI overlay) даёт <code>screenOpen() == true</code> и <code>screenKind() == ScreenKind.OTHER</code>.</p>
+<h2 id="s12-6"><code>keys</code> — клавиатура и бинды</h2>
+<pre><code class="language-kotlin">keys.down(Key.G)            // зажата ли клавиша
+keys.downMouse(0)           // 0 = ЛКМ, 1 = ПКМ, ...
+keys.name(82)               // имя клавиши через GLFW (может быть &quot;&quot;)
+keys.code(&quot;w&quot;)              // ограниченный набор имён и чисел -&gt; GLFW-код
+
+keys.bind(Key.G) {
+    chat.print(&quot;pressed while script is running&quot;)
+}
+keys.unbind(Key.G)
+</code></pre>
+<ul>
+<li><code>keys.bind</code> срабатывает на нажатие клавиши, пока скрипт запущен; нажатие поглощается.
+Привязки очищаются при остановке скрипта.</li>
+<li><code>keys.code</code> понимает <code>w/a/s/d</code>, <code>space</code>, <code>shift</code>, <code>ctrl</code>, <code>alt</code>, <code>tab</code>, <code>esc</code>,
+<code>r/f/q/e/g/h/c/v/x/z/b/n/m/t/y/u/i/o/p/j/k/l</code>, число или строку вида
+<code>key.keyboard.w</code>. Для остальных клавиш используйте <code>Key</code> enum напрямую.</li>
+</ul>
+<h2 id="s12-7"><code>theme</code></h2>
+<pre><code class="language-kotlin">theme.accent()             // акцентный цвет темы
+theme.hud()                // цвет HUD-текста
+theme.rgb(r, g, b)
+theme.rgba(r, g, b, a)
+theme.withAlpha(color, alpha)
+</code></pre>
+<h2 id="s12-8"><code>timer</code></h2>
+<pre><code class="language-kotlin">timer.after(ticks) { ... }
+timer.every(ms) { ... }
+timer.once(ms) { ... }
+timer.clear()
+timer.ticks() // номер текущего тика скрипта
+</code></pre>
+<h1 id="s13">Отрисовка 2D (HUD)</h1>
+<p>2D-рисование доступно только внутри <code>Render2DEvent</code> через <code>event.render()</code>:</p>
+<pre><code class="language-kotlin">on&lt;Render2DEvent&gt; { event -&gt;
+    val render = event.render()
+    val w = event.width().toDouble()
+    val h = event.height().toDouble()
+    val accent = theme.accent()
+
+    render.roundedRect(12.0, 12.0, 190.0, 46.0, 10.0, Colors.rgba(16, 18, 28, 200))
+    render.roundedRect(12.0, 12.0, 3.0, 46.0, 1.5, accent)
+    render.text(24.0, 20.0, &quot;VoidWare&quot;, accent, 11.0)
+    render.text(w / 2.0, h - 30.0, &quot;centered&quot;, Colors.WHITE, 9.0, &quot;center&quot;, true)
+}
+</code></pre>
+<p>Методы <code>Render</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width()</code>, <code>height()</code></td>
+<td>размер GUI-экрана</td>
+</tr>
+<tr>
+<td><code>scale()</code></td>
+<td>GUI scale</td>
+</tr>
+<tr>
+<td><code>rect(x, y, w, h, color)</code></td>
+<td>прямоугольник</td>
+</tr>
+<tr>
+<td><code>roundedRect(x, y, w, h, radius, color)</code></td>
+<td>скруглённый прямоугольник</td>
+</tr>
+<tr>
+<td><code>outline(x, y, w, h, color[, thickness = 1.0])</code></td>
+<td>рамка</td>
+</tr>
+<tr>
+<td><code>gradientRect(x, y, w, h, topColor, bottomColor)</code></td>
+<td>вертикальный градиент (16 полос)</td>
+</tr>
+<tr>
+<td><code>circle(cx, cy, radius, color)</code></td>
+<td>круг (скруглённый квадрат)</td>
+</tr>
+<tr>
+<td><code>line(x1, y1, x2, y2, color[, thickness = 1.0])</code></td>
+<td>линия</td>
+</tr>
+<tr>
+<td><code>text(x, y, text, color[, size = 13.0[, align = &quot;left&quot;[, outline = false]]])</code></td>
+<td>текст; <code>align</code>: <code>&quot;left&quot;</code> / <code>&quot;center&quot;</code> / <code>&quot;right&quot;</code>; <code>outline</code> — чёрная обводка</td>
+</tr>
+<tr>
+<td><code>textWidth(text, size)</code></td>
+<td>ширина текста в GUI-пикселях</td>
+</tr>
+<tr>
+<td><code>texture(id, x, y, w, h[, color = 0xFFFFFFFF])</code></td>
+<td>текстура Minecraft по <code>Identifier</code>, например <code>minecraft:textures/item/diamond.png</code></td>
+</tr>
+<tr>
+<td><code>project(worldVec, upOffset)</code></td>
+<td>экранные координаты мировой точки (или null)</td>
+</tr>
+<tr>
+<td><code>projectEntity(entity, upOffset)</code></td>
+<td>экранные координаты сущности с интерполяцией (или null)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Особенности:</p>
+<ul>
+<li>Команды рисования буферизуются и исполняются после обработчика; лимит — <strong>2048 команд 2D
+за кадр</strong>. При превышении обработчик получит ошибку, скрипт остановится.</li>
+<li>Координаты и размеры — <code>Double</code>, цвета — ARGB <code>Int</code>.</li>
+<li><code>project</code>/<code>projectEntity</code> возвращают <code>Vec</code>, где <code>x()</code>/<code>y()</code> — экранные координаты;
+всегда проверяйте на null (<code>?: continue</code>).</li>
+<li>Вне <code>Render2DEvent</code> методы <code>Render</code> бросают ошибку <code>2D drawing requires onRender2D</code>.</li>
+<li><code>render.texture</code> грузит только ресурсы Minecraft по id; произвольные картинки из
+<code>VoidWare/scripts/assets</code> текстурным API не подключаются (assets — только чтение текста).</li>
+</ul>
+<h1 id="s14">Отрисовка 3D (мир)</h1>
+<p>3D-геометрия доступна только внутри <code>Render3DEvent</code>:</p>
+<pre><code class="language-kotlin">on&lt;Render3DEvent&gt; { event -&gt;
+    if (!player.inGame()) return@on
+    val render = event.render()
+    render.throughWalls(true)
+    for (e in world.players(32.0)) {
+        render.entityBox(e, Colors.rgba(124, 77, 255, 200), false)
+        render.entityTracer(e, Colors.accent())
+    }
+    val p = player.position()
+    render.circle(p.add(0.0, 0.05, 0.0), 1.5, Colors.rgba(124, 77, 255, 180))
+}
+</code></pre>
+<p>Методы <code>Render3D</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>box(Box, color)</code> / <code>box(minX, minY, minZ, maxX, maxY, maxZ, color)</code></td>
+<td>каркасный бокс</td>
+</tr>
+<tr>
+<td><code>filledBox(Box, color)</code> / <code>filledBox(minX..maxZ, color)</code></td>
+<td>6 полупрозрачных граней</td>
+</tr>
+<tr>
+<td><code>line(Vec from, Vec to, color)</code> / <code>line(x1, y1, z1, x2, y2, z2, color)</code></td>
+<td>линия</td>
+</tr>
+<tr>
+<td><code>tracer(Vec point, color)</code></td>
+<td>линия от глаз игрока к точке</td>
+</tr>
+<tr>
+<td><code>quad(center, axis, normal, halfLength, halfWidth, color)</code></td>
+<td>ориентированная плоскость</td>
+</tr>
+<tr>
+<td><code>circle(center, radius, color)</code></td>
+<td>круг (по умолчанию плоскость <code>&quot;y&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>circle(center, radius, color, plane)</code></td>
+<td>круг с выбором плоскости</td>
+</tr>
+<tr>
+<td><code>circle(center, radius, color, plane, width, segments, fill)</code></td>
+<td>полный вариант</td>
+</tr>
+<tr>
+<td><code>entityBox(entity, color[, fill = false])</code></td>
+<td>бокс сущности (по живой позиции с интерполяцией)</td>
+</tr>
+<tr>
+<td><code>entityTracer(entity, color)</code></td>
+<td>трейсер к центру сущности</td>
+</tr>
+<tr>
+<td><code>depthTest(enabled)</code></td>
+<td>включить/выключить проверку глубины</td>
+</tr>
+<tr>
+<td><code>throughWalls(enabled)</code></td>
+<td>рисовать сквозь стены (<code>!enabled</code> для depthTest)</td>
+</tr>
+<tr>
+<td><code>project(worldVec, upOffset)</code></td>
+<td>экранные координаты точки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Плоскости круга (<code>plane</code> в <code>circle</code>):</p>
+<ul>
+<li><code>&quot;x&quot;</code> (и любое другое значение, кроме <code>y</code>/<code>z</code>) — горизонтальная плоскость <strong>XZ</strong>
+(нормаль по Y);</li>
+<li><code>&quot;y&quot;</code> — вертикальная плоскость <strong>XY</strong> (нормаль по Z); это значение по умолчанию для
+коротких перегрузок;</li>
+<li><code>&quot;z&quot;</code> — вертикальная плоскость <strong>YZ</strong> (нормаль по X).</li>
+</ul>
+<p>Дополнительно:</p>
+<ul>
+<li><code>width</code> — толщина кольца (полуширина = width/2); при <code>fill = true</code> рисуется заполненный
+круг радиусом <code>radius</code>.</li>
+<li><code>segments</code> зажимаются в <code>6..128</code>.</li>
+<li><code>throughWalls</code> по умолчанию <code>false</code> на каждый кадр; вызывайте <code>throughWalls(true)</code> в
+начале обработчика, если нужно рисовать сквозь блоки.</li>
+<li>Геометрия буферизуется и рисуется после обработчика; лимит — <strong>8192 единицы</strong> геометрии
+(линии + плоскости + сегменты колец). При превышении скрипт остановится с ошибкой
+<code>3D command limit exceeded</code>.</li>
+<li>Вне <code>Render3DEvent</code> методы бросают <code>3D drawing requires onRender3D</code>.</li>
+</ul>
+<h1 id="s15">Сохранение данных</h1>
+<h2 id="s15-1">Настройки скрипта</h2>
+<p>Автоматически сохраняются движком в <code>VoidWare/scripts.json</code> по имени скрипта без расширения:</p>
+<pre><code class="language-json">{
+  &quot;autostart&quot;: [&quot;01_orbit_rings.kts&quot;],
+  &quot;scripts&quot;: {
+    &quot;01_orbit_rings&quot;: {
+      &quot;s1a2b3c&quot;: 2.5
+    }
+  }
+}
+</code></pre>
+<ul>
+<li>Значение каждой настройки привязано к её ключу (<code>.id(&quot;...&quot;)</code> или авто-ключ от подписи).</li>
+<li>При перезапуске/перекомпиляции значения восстанавливаются и приводятся к текущему
+типу/границам настройки.</li>
+<li>Если настройка удалена из кода, её ключ перестаёт использоваться.</li>
+<li>Запущенные скрипты попадают в <code>autostart</code> и стартуют при следующем запуске клиента;
+остановка убирает скрипт из <code>autostart</code>.</li>
+<li><code>settings()</code> возвращает снимок <code>Map&lt;String, Any?&gt;</code> текущих значений.</li>
+</ul>
+<h2 id="s15-2"><code>configs</code> — собственные JSON-конфиги</h2>
+<p>Папка: <code>VoidWare/scripts/configs/&lt;name&gt;.json</code>.</p>
+<pre><code class="language-kotlin">val data = configs.load(&quot;my_mod&quot;)          // MutableMap&lt;String, Any?&gt; (пустая при отсутствии)
+val kills = (data[&quot;kills&quot;] as? Number)?.toInt() ?: 0
+
+configs.save(&quot;my_mod&quot;, mapOf(
+    &quot;kills&quot; to kills + 1,
+    &quot;list&quot; to listOf(&quot;a&quot;, &quot;b&quot;),
+    &quot;nested&quot; to mapOf(&quot;x&quot; to 1.5)
+))
+
+configs.delete(&quot;my_mod&quot;) // Boolean
+configs.list()           // List&lt;String&gt; имён конфигов без .json
+</code></pre>
+<ul>
+<li>Имя конфига: <code>^[a-z0-9][a-z0-9_-]{0,31}$</code> (строчные латинские, цифры, <code>_</code>, <code>-</code>, до 32
+символов). Неверное имя бросает <code>IllegalArgumentException</code>.</li>
+<li>Поддерживаются JSON-совместимые значения: <code>null</code>, <code>Boolean</code>, числа, <code>String</code>,
+<code>List</code>/коллекции, <code>Map</code>.</li>
+<li>Числа после чтения могут прийти как <code>Long</code> или <code>Double</code> (оба — <code>Number</code>), поэтому
+приводите их через <code>(value as? Number)?.toInt()</code>.</li>
+<li>Лимиты: не более 4096 ключей, итоговый JSON не больше 65536 символов, файл при чтении
+до 262144 байт.</li>
+<li><code>configs.auto(&quot;my_mod&quot;) { configs.save(&quot;my_mod&quot;, ...) }</code> регистрирует saver, который
+вызовется при остановке скрипта (после <code>onDisable</code>/<code>onUnload</code>). Если нужно сохранять
+раньше — вызывайте <code>configs.save</code> вручную, например в <code>onDisable</code> или по таймеру.</li>
+</ul>
+<h2 id="s15-3"><code>assets</code> — текстовые данные только для чтения</h2>
+<p>Папка: <code>VoidWare/scripts/assets/</code>. Скрипт может читать файлы, но не писать их.</p>
+<pre><code class="language-kotlin">assets.list()                // List&lt;String&gt; относительных путей (через &quot;/&quot;)
+assets.exists(&quot;points.txt&quot;)  // Boolean
+assets.read(&quot;points.txt&quot;)    // String? (UTF-8, до 1 МБ)
+</code></pre>
+<p>Пути с <code>..</code>, абсолютные пути и <code>:</code> отклоняются. Удобно хранить таблицы, списки точек,
+шаблоны и т.п. и читать их через <code>assets.read(...)</code>.</p>
+<h1 id="s16">Песочница и ограничения</h1>
+<p>Скрипты выполняются в изолированной среде — это важно для безопасности пользователей
+и защиты исходников клиента.</p>
+<h2 id="s16-1">Что проверяется до компиляции</h2>
+<p>Перед компиляцией исходник проверяется валидатором (<code>ScriptSandbox</code>):</p>
+<ul>
+<li>размер файла — до <strong>200 000 символов</strong> (примерно 200 КБ);</li>
+<li>исходник не должен быть пустым;</li>
+<li>комментарии и строковые литералы вырезаются перед проверкой, поэтому упоминания в
+тексте строк не считаются нарушением;</li>
+<li>запрещены:
+<ul>
+<li>пакеты <code>java.*</code>, <code>javax.*</code>, <code>jdk.*</code>, <code>sun.*</code>;</li>
+<li><code>org.blade.*</code> кроме <code>org.blade.api.*</code>, а также любые <code>org.*</code> вне <code>org.blade.api</code>;</li>
+<li><code>net.minecraft.*</code>, <code>net.fabricmc.*</code>, <code>org.luaj.*</code>;</li>
+<li>опасные пакеты Kotlin: <code>kotlin.io</code>, <code>kotlin.system</code>, <code>kotlin.reflect</code>, <code>kotlin.jvm</code>,
+<code>kotlin.concurrent</code>, <code>kotlin.native</code>, <code>kotlin.js</code>;</li>
+<li>классы вроде <code>Runtime</code>, <code>ProcessBuilder</code>, <code>Process</code>, <code>System</code>, <code>Class</code>, <code>ClassLoader</code>,
+<code>Thread</code>, <code>ThreadGroup</code>, <code>Method</code>, <code>Field</code>, <code>Constructor</code>, <code>MethodHandle</code>, <code>VarHandle</code>,
+<code>Unsafe</code>, <code>Module</code>, <code>Package</code>, <code>Files</code>, <code>Paths</code>, <code>Path</code>, <code>File</code>, <code>InputStream</code>,
+<code>OutputStream</code>, <code>FileInputStream</code>, <code>FileOutputStream</code>, <code>Socket</code>, <code>ServerSocket</code>, <code>URL</code>,
+<code>URI</code>, <code>HttpClient</code>, <code>HttpRequest</code>, <code>HttpResponse</code>, <code>RandomAccessFile</code>, <code>PrintWriter</code>,
+<code>BufferedReader</code>, <code>Scanner</code>, <code>KClass</code>, <code>KProperty</code>, <code>KFunction</code>, <code>KType</code>,
+<code>KDeclarationContainer</code>, <code>ScriptEngine</code>, <code>Bindings</code>, <code>ObjectInputStream</code>,
+<code>ObjectOutputStream</code>, <code>Preferences</code>, <code>Properties</code>, <code>Desktop</code>, <code>RuntimePermission</code>,
+<code>AccessController</code>, <code>SecurityManager</code>;</li>
+<li>методы/имена: <code>getClass</code>, <code>forName</code>, <code>newInstance</code>, <code>setAccessible</code>, <code>getDeclared*</code>,
+<code>getMethods</code>, <code>getFields</code>, <code>getConstructor*</code>, <code>getResource*</code>, <code>loadClass</code>, <code>defineClass</code>,
+<code>exitProcess</code>, <code>readText</code>, <code>writeText</code>, <code>readBytes</code>, <code>writeBytes</code>, <code>appendText</code>,
+<code>deleteRecursively</code>, <code>createTempFile</code>, <code>createTempDirectory</code>, <code>javaClass</code>, <code>readln</code>,
+<code>readLine</code>, <code>exec</code>, <code>eval</code>, <code>system</code>;</li>
+<li><code>::</code> (callable references), обратные кавычки <code>`</code>, <code>.java</code>, <code>@file:</code>, объявления
+<code>package</code>.</li>
+</ul>
+</li>
+</ul>
+<p>Нарушение возвращает ошибку вида <code>Forbidden API: ...</code> в консоль скриптов.</p>
+<blockquote>
+<p>Практический совет: не называйте свои переменные и функции именами из запрещённого
+списка (например, переменную с именем <code>File</code> или функцию <code>eval</code>) — валидатор смотрит
+на идентификаторы в коде.</p>
+</blockquote>
+<h2 id="s16-2">Компиляция и загрузка</h2>
+<ul>
+<li>Компиляция идёт в отдельном фоновом потоке (не блокирует игру), одним Kotlin-компилятором
+2.2.20, JVM target 17, против извлечённого API <code>org.blade.api.*</code> и Kotlin stdlib.</li>
+<li>Кэш: <code>VoidWare/script_cache/.cache/&lt;sha256&gt;/</code> — хэш включает версию движка/компилятора
+и исходник. Повторный запуск того же кода не перекомпилируется.</li>
+<li>Загрузка классов — в изолированном дочернем <code>ClassLoader</code>, который пропускает только
+<code>org.blade.api.*</code>, <code>kotlin.*</code>, <code>org.jetbrains.annotations.*</code> и базовые <code>java.*</code> для
+рантайма stdlib. Классы клиента, Minecraft, Fabric, LuaJ и остальной <code>org.blade.*</code>
+недоступны.</li>
+<li>Ошибки компиляции выводятся построчно в Console с именем скрипта вместо пути к
+временному файлу.</li>
+</ul>
+<h2 id="s16-3">Лимиты выполнения</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Лимит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Исходник скрипта</td>
+<td>200 000 символов</td>
+</tr>
+<tr>
+<td>Команд 2D за кадр</td>
+<td>2048</td>
+</tr>
+<tr>
+<td>Геометрии 3D за кадр</td>
+<td>8192 (линии + плоскости + сегменты колец)</td>
+</tr>
+<tr>
+<td>Период <code>every</code>/<code>afterMillis</code></td>
+<td>минимум 10 мс, не более 8 интервалов за тик</td>
+</tr>
+<tr>
+<td>Очередь <code>inventory.batch</code></td>
+<td>до 8 шагов за тик</td>
+</tr>
+<tr>
+<td>Сканирование сундуков</td>
+<td>до 64 чанков за тик, до 1024 сундуков, радиус = render distance (2..64 чанка)</td>
+</tr>
+<tr>
+<td>Строк в консоли</td>
+<td>400 (старые вытесняются)</td>
+</tr>
+<tr>
+<td>Уведомлений</td>
+<td>8 последних, живут ~5 секунд</td>
+</tr>
+<tr>
+<td>Настройки/конфиги</td>
+<td>JSON-конфиг до 4096 ключей / 65536 символов; файл чтения до 262144 байт</td>
+</tr>
+<tr>
+<td><code>assets.read</code></td>
+<td>UTF-8, до 1 МБ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s16-4">Ошибки и остановка</h2>
+<ul>
+<li>Исключение в обработчике события/таймере/команде/настройке логируется как
+<code>ERROR</code> с указанием места (например, <code>event Render2DEvent: ...</code> или <code>command ...: ...</code>).</li>
+<li>После ошибки рантайм помечается как errored, и скрипт останавливается (снимаются подписки,
+таймеры, освобождается прицел и т.д.). Чтобы продолжить — исправьте ошибку, нажмите
+<strong>Refresh</strong> и включите скрипт заново.</li>
+<li>Запуск/остановка компиляции защищены generation-токеном: если выключить скрипт во время
+компиляции, её результат будет проигнорирован (и <code>Compilation cancelled</code> в консоли).</li>
+</ul>
+<h1 id="s17">Примеры</h1>
+<p>В <code>src/main/resources/assets/blade/scripts/</code> лежат 15 встроенных примеров, они
+устанавливаются в <code>VoidWare/scripts/</code> при первом запуске.</p>
+<h2 id="s17-1">Базовые примеры</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_orbit_rings.kts</code></td>
+<td>3D-кольца вокруг игрока, цвета, слайдеры</td>
+</tr>
+<tr>
+<td><code>02_star_trail.kts</code></td>
+<td>след из точек (<code>mutableListOf&lt;Vec&gt;()</code>), <code>onTick</code>/<code>onDisable</code></td>
+</tr>
+<tr>
+<td><code>03_world_label.kts</code></td>
+<td>проекция 3D→2D, <code>Render2DEvent</code>, текст с фоном</td>
+</tr>
+<tr>
+<td><code>04_image_badge.kts</code></td>
+<td>HUD-бейдж с текстурой, <code>input</code>, смещения</td>
+</tr>
+<tr>
+<td><code>05_pulse_crosshair.kts</code></td>
+<td>анимированный прицел, <code>kotlin.math.sin/cos</code></td>
+</tr>
+<tr>
+<td><code>06_player_bot.kts</code></td>
+<td><code>world.nearest</code>, <code>rotations.lookAt</code>, <code>combat.attack</code></td>
+</tr>
+<tr>
+<td><code>07_status_hud.kts</code></td>
+<td>HUD-панель со здоровьем, едой и координатами</td>
+</tr>
+<tr>
+<td><code>08_yellow_chests.kts</code></td>
+<td><code>world.chests()</code>, <code>Render3D</code>, <code>throughWalls</code></td>
+</tr>
+<tr>
+<td><code>09_smooth_aim.kts</code></td>
+<td><code>aim.follow</code>, <code>mode</code>, плавное наведение</td>
+</tr>
+<tr>
+<td><code>10_close_assist.kts</code></td>
+<td>команда <code>closeassist</code>/<code>ca</code>, <code>var</code>-настройка, <code>AttackEvent</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s17-2">Шоукейс-примеры (красивые и комплексные)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>11_aurora_crown.kts</code></td>
+<td>3D-корона-созвездие над головой: наклонные орбиты из <code>line</code>, орбитальные узлы <code>box</code>/<code>filledBox</code>, палитра <code>Colors.lerpArgb</code>, пульсация, <code>throughWalls</code></td>
+</tr>
+<tr>
+<td><code>12_tactical_radar.kts</code></td>
+<td>Круговой тактический радар 2D: стеклянный фон, кольца и крест, вращающийся sweep со следом, блипы игроков/мобов/предметов с поворотом по <code>player.yaw()</code>, маркер севера «N», анимация</td>
+</tr>
+<tr>
+<td><code>13_soul_esp.kts</code></td>
+<td>2D-ESP через <code>projectEntity</code>: угловые скобки со свечением, <code>outline</code> вокруг ближайшей цели, пульсирующий маркер цели, вертикальная health-полоса с градиентом цвета, имя на плашке, дистанция и трейсеры</td>
+</tr>
+<tr>
+<td><code>14_waypoint_star.kts</code></td>
+<td>Постоянная точка через команду <code>.waypoint</code>/<code>.wp</code> (<code>set [x y z]</code>, <code>clear</code>, статус), сохранение в <code>configs</code>, 3D-маяк (двойная спираль, ядро, расходящиеся кольца, звезда сверху) и HUD-компас со стрелкой и маркером на экране</td>
+</tr>
+<tr>
+<td><code>15_hyper_crosshair.kts</code></td>
+<td>Интерактивный прицел: вращение, пульс, кольцо готовности атаки (<code>player.attackStrength()</code>), <code>AttackEvent</code> → вспышка, расширяющийся ромб/кольцо и смена цвета на белый</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>14_waypoint_star.kts</code> сохраняет точку в <code>VoidWare/scripts/configs/waypoint_star.json</code>,
+а команды вводятся в чат с префиксом клиента:</p>
+<pre><code>.waypoint set           — поставить точку в текущей позиции
+.waypoint set 100 64 -20 — поставить точку по координатам
+.waypoint clear         — удалить точку
+.waypoint               — показать текущую точку
+</code></pre>
+<h2 id="s17-3">Пример: команда + конфиг</h2>
+<pre><code class="language-kotlin">name = &quot;Counter&quot;
+description = &quot;Считает удары и сохраняет их в конфиг&quot;
+
+val enabled by checkBox(&quot;Enabled&quot;, true)
+val notice by colorPicker(&quot;Notice color&quot;, Colors.rgba(124, 77, 255, 255))
+
+var hits = 0
+
+onEnable {
+    val data = configs.load(&quot;counter&quot;)
+    hits = (data[&quot;hits&quot;] as? Number)?.toInt() ?: 0
+    chat.print(&quot;Hits loaded: &quot; + hits)
+}
+
+on&lt;AttackEvent&gt;(ignoreCancelled = true) { event -&gt;
+    if (!enabled) return@on
+    hits++
+    notify(&quot;Hits&quot;, hits.toString())
+}
+
+command(&quot;counter&quot;) {
+    usage = &quot;counter [reset]&quot;
+    &quot;reset&quot; runs {
+        hits = 0
+        chat.info(&quot;Counter reset&quot;)
+    }
+    runs {
+        chat.print(&quot;Hits: &quot; + hits)
+    }
+}
+
+onDisable {
+    configs.save(&quot;counter&quot;, mapOf(&quot;hits&quot; to hits))
+}
+</code></pre>
+<h2 id="s17-4">Пример: плавный aim + бинд</h2>
+<pre><code class="language-kotlin">name = &quot;Aim Assist&quot;
+key = Key.NONE
+
+val enabled by checkBox(&quot;Enabled&quot;, true)
+val targetMode by mode(&quot;Target&quot;, &quot;players&quot;, &quot;mobs&quot;)
+val speed by slider(&quot;Speed&quot;, 28.0, 5.0, 90.0, 1.0)
+val smooth by slider(&quot;Smooth&quot;, 0.55, 0.0, 0.95, 0.05)
+val range by slider(&quot;Range&quot;, 4.5, 1.0, 6.0, 0.1).postfix(Postfixes.BLOCKS)
+
+on&lt;ClientTickEvent&gt; {
+    if (!enabled || !player.inGame()) return@on
+    val target = world.nearest(32.0, targetMode)
+    if (target == null || target.distanceTo(player.position()) &gt; range) {
+        aim.stop()
+        return@on
+    }
+    aim.follow(target, speed, smooth, reach = 3.0)
+}
+
+onDisable {
+    aim.stop(true)
+    rotations.release()
+}
+</code></pre>
+<h2 id="s17-5">Пример: инвентарный батч</h2>
+<pre><code class="language-kotlin">on&lt;KeyEvent&gt; { event -&gt;
+    if (!event.pressed() || event.key() != Key.R) return@on
+    val sword = inventory.find(&quot;diamond_sword&quot;)
+    if (sword == null) {
+        chat.error(&quot;Нет меча&quot;)
+        return@on
+    }
+    inventory.batch {
+        delay(1)
+        shiftClick(sword)
+        delay(2)
+        swap(sword, 0)
+        onFinish { chat.success(&quot;Готово&quot;) }
+    }
+}
+</code></pre>
+<h1 id="s18">Шпаргалка</h1>
+<ul>
+<li><strong>Файл</strong>: <code>VoidWare/scripts/имя.kts</code> (или <code>.kt</code>), один файл — один скрипт.</li>
+<li><strong>Метаданные</strong>: <code>name = &quot;...&quot;</code>, <code>description = &quot;...&quot;</code>, <code>key = Key.X</code>.</li>
+<li><strong>Настройки</strong>: <code>val x by checkBox/slider/rangeSlider/input/mode/selectable/multiSelect/combo/colorPicker/hotkey(...)</code>,
+<code>val btn = button(&quot;...&quot;) { ... }</code>; <code>.postfix(...)</code>, <code>.id(...)</code>, <code>.visibleWhen { ... }</code>, <code>.onChange { ... }</code>.</li>
+<li><strong>Жизненный цикл</strong>: <code>onEnable { }</code>, <code>onDisable { }</code>, <code>onUnload { }</code>, <code>whenInGame { }</code>.</li>
+<li><strong>События</strong>: <code>on&lt;T&gt; { event -&gt; ... }</code> (+ <code>ignoreCancelled = true</code>), <code>return@on</code>;
+<code>sub.cancel()</code>.</li>
+<li><strong>Таймеры</strong>: <code>after(ticks) { }</code>, <code>afterMillis(ms) { }</code>, <code>every(ms) { }</code>, <code>clearTimers()</code>.</li>
+<li><strong>Команды</strong>: <code>command(&quot;name&quot;) { usage = &quot;...&quot;; alias(&quot;a&quot;); runs { args -&gt; ... }; &quot;sub&quot; runs { ... } }</code>
+— ввод с префиксом клиента (по умолчанию <code>.</code>).</li>
+<li><strong>Игрок</strong>: <code>player.*</code>; <strong>мир</strong>: <code>world.*</code>, <code>raycast.*</code>, <code>filters.*</code>;
+<strong>бой</strong>: <code>combat.*</code>, <code>interaction.*</code>, <code>rotations.*</code>, <code>aim.*</code>;
+<strong>движение</strong>: <code>control.*</code>; <strong>инвентарь</strong>: <code>inventory.*</code>, <code>slots.*</code>, <code>held.*</code>;
+<strong>чат/лог</strong>: <code>chat.*</code>, <code>log.*</code>, <code>notify(...)</code>;
+<strong>клиент</strong>: <code>client.*</code>, <code>game.*</code>, <code>keys.*</code>, <code>theme.*</code>, <code>timer.*</code>, <code>configs.*</code>, <code>assets.*</code>.</li>
+<li><strong>2D</strong>: <code>on&lt;Render2DEvent&gt; { event -&gt; event.render().text(...) }</code>.</li>
+<li><strong>3D</strong>: <code>on&lt;Render3DEvent&gt; { event -&gt; event.render().box(...) }</code>.</li>
+<li><strong>Безопасность</strong>: никакого <code>java.*</code>, <code>net.minecraft.*</code>, <code>org.blade.*</code> (кроме <code>api</code>),
+рефлексии, файлов, сети, процессов, <code>`</code>, <code>::</code>, <code>@file:</code> и <code>package</code>.</li>
+</ul>
+<h1 id="s19">Миграция со старых скриптов</h1>
+<p>Если в <code>VoidWare/scripts/</code> остались старые примеры <code>.kt</code> из предыдущей версии (с
+<code>VoidWare.config.number(...)</code> и функциями <code>fun onTick()</code>), они <strong>несовместимы</strong> с новым
+DSL — их нужно заменить новыми <code>.kts</code> (или обновить вручную).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Старый API</th>
+<th>Новый DSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>val x = VoidWare.config.number(&quot;speed&quot;, &quot;Speed&quot;, 3.0, 1.0, 10.0, 0.5)</code></td>
+<td><code>val x by slider(&quot;Speed&quot;, 3.0, 1.0, 10.0, 0.5).id(&quot;speed&quot;)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.config.bool(...)</code></td>
+<td><code>checkBox(&quot;Enabled&quot;, true)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.config.mode(...)</code></td>
+<td><code>mode(&quot;Mode&quot;, &quot;A&quot;, &quot;B&quot;)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.config.color(...)</code></td>
+<td><code>colorPicker(&quot;Color&quot;, Colors.rgba(...))</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.config.string(...)</code></td>
+<td><code>input(&quot;Text&quot;, &quot;default&quot;)</code></td>
+</tr>
+<tr>
+<td><code>fun onEnable()</code> / <code>fun onDisable()</code></td>
+<td><code>onEnable { }</code> / <code>onDisable { }</code></td>
+</tr>
+<tr>
+<td><code>fun onTick()</code></td>
+<td><code>on&lt;ClientTickEvent&gt; { }</code></td>
+</tr>
+<tr>
+<td><code>fun onRender2D(dt, w, h)</code></td>
+<td><code>on&lt;Render2DEvent&gt; { event -&gt; ... }</code></td>
+</tr>
+<tr>
+<td><code>fun onRender3D(dt)</code></td>
+<td><code>on&lt;Render3DEvent&gt; { event -&gt; ... }</code></td>
+</tr>
+<tr>
+<td><code>fun onAttack(target)</code></td>
+<td><code>on&lt;AttackEvent&gt; { event -&gt; ... }</code></td>
+</tr>
+<tr>
+<td><code>fun onPacket(name, dir)</code></td>
+<td><code>on&lt;PacketReceiveEvent&gt; { }</code> / <code>on&lt;PacketSendEvent&gt; { }</code></td>
+</tr>
+<tr>
+<td><code>fun onKey(key, down)</code></td>
+<td><code>on&lt;KeyEvent&gt; { event -&gt; ... }</code></td>
+</tr>
+<tr>
+<td><code>fun onWorldJoin()</code></td>
+<td><code>on&lt;WorldLoadEvent&gt; { ... }</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.player.pos()</code></td>
+<td><code>player.position()</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.world.nearest(...)</code></td>
+<td><code>world.nearest(...)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.rotation.lookAtEntity(e)</code></td>
+<td><code>rotations.lookAt(e)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.aim.follow(...)</code></td>
+<td><code>aim.follow(...)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.combat.attack(e)</code></td>
+<td><code>combat.attack(e)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.render.entityBox(e, c)</code></td>
+<td><code>event.render().entityBox(e, c)</code> в <code>Render3DEvent</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.chat.info(...)</code></td>
+<td><code>chat.info(...)</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.interaction</code> / <code>VoidWare.movement</code></td>
+<td><code>interaction</code> / <code>control</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.timer.ticks()</code></td>
+<td><code>timer.ticks()</code></td>
+</tr>
+<tr>
+<td><code>VoidWare.config.*</code> (значения)</td>
+<td><code>val by ...</code> или <code>setting.get()/set()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Новый движок также поддерживает старые хуки-функции только как legacy-совместимость
+(<code>onTick</code>, <code>onRender2D</code>, <code>onRender3D</code>, <code>onPacket</code>, <code>onChat</code>, <code>onAttack</code>, <code>onKey</code>,
+<code>onWorldJoin</code>, <code>onWorldLeave</code>, <code>onEnable</code>, <code>onDisable</code>), но <strong>писать новые скрипты нужно
+только на DSL</strong> — так вы получаете типизированные события, настройки с делегатами,
+команды и изоляцию.</p>
+</article>
+</div></main>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="assets/logo.png" alt="Логотип VoidWare"><strong>VoidWare</strong></div><p>Лёгкий чит. Чистый интерфейс. Свобода настроек.</p></div><div class="footer-col"><b>Продукт</b><a href="overview.html">Возможности</a><a href="pricing.html">Цены</a><a href="media.html">Статус</a></div><div class="footer-col"><b>Поддержка</b><a href="faq.html">FAQ</a><a href="overview.html">Руководства</a><a href="mailto:voidware@vk.com">Связаться с нами</a></div><div class="footer-col"><b>Правовая информация</b><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a></div><div class="footer-col"><b>Сообщество</b><a href="https://t.me/VoidWareDlc" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://discord.com/" target="_blank">Discord</a></div></div><div class="footer-bottom"><span>© 2026 VoidWare. Все права защищены.</span><span></span></div></footer>
+<script src="app.js"></script>
+<script>
+(()=>{
+if(!localStorage.getItem('voidware_user')){location.replace('login.html');return}
+const toc=document.getElementById('toc'),links=[...toc.querySelectorAll('.list a')],grps=[...toc.querySelectorAll('.grp')];
+document.querySelectorAll('article pre').forEach(p=>{
+ const c=p.querySelector('code'),text=c.textContent;
+ if(c.className==='language-kotlin'){
+  c.innerHTML=c.innerHTML.replace(/(\/\/[^\n]*)|(&quot;.*?&quot;)|\b(val|var|fun|if|else|return|when|for|in|is|by|object|class|import|null|true|false)\b/g,
+   (m,com,str)=>`<span class="${com?'c':str?'s':'k'}">${m}</span>`);
+ }
+ const w=document.createElement('div');w.className='code';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Копировать';
+ b.onclick=()=>navigator.clipboard.writeText(text).then(()=>b.textContent='Скопировано',()=>b.textContent='Не удалось').finally(()=>setTimeout(()=>b.textContent='Копировать',1500));
+ w.append(b);
+});
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+let cur;
+function spy(){
+ let i=0;heads.forEach((h,n)=>{if(h.getBoundingClientRect().top<120)i=n});
+ if(cur===links[i])return;cur?.classList.remove('on');cur=links[i];cur.classList.add('on');
+ grps.forEach(g=>g.classList.toggle('open',g.contains(cur)));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+document.getElementById('q').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();toc.classList.toggle('show',!!q);
+ grps.forEach(g=>{let any=false;g.querySelectorAll('a').forEach(a=>{const hit=a.textContent.toLowerCase().includes(q);any=any||hit;a.hidden=!!q&&!hit&&!a.classList.contains('top')});
+  g.hidden=!!q&&!any;g.classList.toggle('open',q?any:g.contains(cur))});
+ toc.querySelectorAll('h3').forEach(h=>h.hidden=!!q);
+});
+toc.querySelector('.tocbtn').onclick=()=>toc.classList.toggle('show');
+links.forEach(a=>a.addEventListener('click',()=>toc.classList.remove('show')));
+})();
+</script>
+</body>
+</html>
